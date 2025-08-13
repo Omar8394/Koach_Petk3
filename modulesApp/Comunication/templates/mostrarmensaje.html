@@ -1,0 +1,16 @@
+
+{% for item in data %}
+
+    <div class="card" style="width: 90%; position: relative; margin-top: 20px;margin-left: 15px;margin-bottom: 10px; background-color: white;">
+        <div style="position: absolute; top: 0; left:3px; font-weight: bolder" class="title">{{ item.nombre }}</div>
+        <div style="margin-left: 10px;padding-top: 20px;padding-bottom: 10px;">
+            {{ item.descripcion_texto }}
+        </div>
+    </div>
+
+    <!-- <div class="card-panel left blue lighten-5" style="width: 75%; position: relative">
+        <div style="position: absolute; top: 0; left:3px; font-weight: bolder" class="title">{{ message.sender }}</div>
+        {{ message }}
+    </div> -->
+
+{% endfor %}

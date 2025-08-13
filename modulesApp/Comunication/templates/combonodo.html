@@ -1,0 +1,21 @@
+<select class="form-control" name="categoryProgram" id="categoryProgram" onchange="cambiar_comb()" required>
+   <option value={% if elegido %}{{elegido.if_gruponodo}}
+   
+   {% else %}'null'
+   {% endif %}>{% if elegido %}{{elegido.Descripcion}}
+   
+   {% else %}Seleccione un grupo
+   {% endif %}</option>
+   {% if not elegido %}
+   {% for item in grupo %}
+                
+   <option value={{item.if_gruponodo}} id="opProgram">{{item.Descripcion}}</option>
+       
+   {% endfor%}
+   
+   {% endif %}
+   {% if fin  %}
+       <option value="Regresar" >Regresar</option>
+       {% endif %}   
+</select>      
+            

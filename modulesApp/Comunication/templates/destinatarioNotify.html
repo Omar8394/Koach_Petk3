@@ -1,0 +1,23 @@
+
+{% for item in data %}
+    <a href="#" id="ahrfactive{{ item.idpublico }}" class="align-items-center" onclick="mostrarmensaje('{{ item.idpublico }}')">
+        <div class="notif-icon notif-primary" style="width: 68px; height: 50px; margin-top: 0px; margin-bottom: 20px;"> <i class='fas fa-user fa-fw fa-3x' style="font-size: 30px;"></i> </div>
+        <div class="notif-content" style="padding-top: 0px; padding-bottom: 0px;">
+            <span class="">
+                {% if item.desc_elemento %} Rol:{{ item.desc_elemento }} {% else %} Grupo: {{ item.cuenta_telegram }} {% endif %}  <input type="checkbox" class="float-right" hidden id="chec_destino" value="{{ item.idpublico }}" data-idchecked="{{ item.idpublico }}" >
+            </span>
+            <span class="d-flex float-left" ><p style="width: 250px; margin: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"> {{ item.nombre }} {{ item.apellido }} </p> </span>
+            <span class="time float-right mt-1"> Fecha: 21/3/2022</span>
+        </div>
+    </a>
+{% endfor %}
+    <a href="#" id="ahrfactive9999999" class="align-items-center activar" hidden>
+        <div class="notif-icon notif-primary" style="width: 68px; height: 50px; margin-top: 0px; margin-bottom: 20px;"> <i class='fas fa-user fa-fw fa-3x' style="font-size: 30px;"></i> </div>
+        <div class="notif-content" style="padding-top: 0px; padding-bottom: 0px;">
+            <span class="">
+            </span>
+            <span class="d-flex float-left" ><p style="width: 250px; margin: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"> {{ item.nombre }} {{ item.apellido }} </p> </span>
+            <span class="time float-right mt-1"> Fecha: 21/3/2022</span>
+        </div>
+    </a>
+    

@@ -1,0 +1,21 @@
+{% if data   %}
+
+{% for item in data %}
+ <a href="#" id="ahrfactive" class="align-items-center" onclick="mostrarmensaje('{{ item.idpublico }}')">
+    <div class="notif-icon notif-primary" style="width: 68px; height: 50px; margin-top: 0px; margin-bottom: 20px;"> <i class='fas fa-user fa-fw fa-3x' style="font-size: 30px;"></i> </div>
+     <div class="notif-content" style="padding-top: 0px; padding-bottom: 0px;">
+      <span class="d-flex float-left" ><p style="width: 250px; margin: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"> {{ item.nombre }} {{ item.apellido }} </p> </span>
+    </div>
+ </a>
+{% endfor %}
+{% else %}
+<div class="notif-center">
+<a  class="align-items-center" >    
+ <div class="notif-icon notif-primary" style="width: 68px; height: 50px; margin-top: 0px; margin-bottom: 20px;">  </div>                                       
+ <div class="notif-content" style="padding-top: 0px; padding-bottom: 0px;"> 
+    <span class="d-flex float-left" >No existen usuarios con ese Nombre y/o apellido  </span>
+ </div>
+</a> 
+</div>
+
+{% endif %}

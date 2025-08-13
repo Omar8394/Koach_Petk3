@@ -1,0 +1,1771 @@
+[
+{
+      "model": "App.ConfTablasConfiguracion",
+      "pk": 1,
+      "fields": {
+        "desc_elemento": "First register",
+        "fk_tabla_padre_id": 1,
+        "tipo_elemento": 1,
+        "permite_cambios":1,
+        "valor_elemento":"Padre",
+        "mostrar_en_combos":0,
+        "maneja_lista":1,
+        "datos_adicional":"",
+        "tipo_dato":0
+      }
+},
+    {
+        "model": "App.ConfTablasConfiguracion",
+        "pk": 2,
+        "fields": {
+          "desc_elemento": "Modulos",
+          "fk_tabla_padre_id": 1,
+          "tipo_elemento": 1,
+          "permite_cambios":1,
+          "valor_elemento":"Modulos",
+          "mostrar_en_combos":0,
+          "maneja_lista":1,
+          "datos_adicional":"",
+          "tipo_dato":0
+        }
+      },
+      {
+        "model": "App.ConfTablasConfiguracion",
+        "pk": 3,
+        "fields": {
+          "desc_elemento": "Analytics",
+          "fk_tabla_padre_id": 2,
+          "tipo_elemento": 1,
+          "permite_cambios":1,
+          "valor_elemento":"Modulo_anali",
+          "mostrar_en_combos":1,
+          "maneja_lista":0,
+          "datos_adicional":"",
+          "tipo_dato":0
+        }
+      },
+      {
+      "model": "App.ConfTablasConfiguracion",
+        "pk": 4,
+        "fields": {
+          "desc_elemento": "Capacitacion",
+          "fk_tabla_padre_id": 2,
+          "tipo_elemento": 1,
+          "permite_cambios":1,
+          "valor_elemento":"Modulo_cap",
+          "mostrar_en_combos":1,
+          "maneja_lista":0,
+          "datos_adicional":"",
+          "tipo_dato":0
+        }
+      },
+      {
+        "model": "App.ConfTablasConfiguracion",
+          "pk": 5,
+          "fields": {
+            "desc_elemento": "Comunicacion",
+            "fk_tabla_padre_id": 2,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"Modulo_comunica",
+            "mostrar_en_combos":1,
+            "maneja_lista":0,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 6,
+              "fields": {
+                "desc_elemento": "Configuracion",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_configura",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 7,
+              "fields": {
+                "desc_elemento": "DashboardPortal",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Portal",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 8,
+              "fields": {
+                "desc_elemento": "Event_Succes",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Event",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 9,
+              "fields": {
+                "desc_elemento": "Helping",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_help",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 10,
+              "fields": {
+                "desc_elemento": "Magnet",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Mag",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 11,
+              "fields": {
+                "desc_elemento": "Organizational_network",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Net_o",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 12,
+              "fields": {
+                "desc_elemento": "Payments",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Payments",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 13,
+              "fields": {
+                "desc_elemento": "Planning",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Planning",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 14,
+              "fields": {
+                "desc_elemento": "Security",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Security",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 15,
+              "fields": {
+                "desc_elemento": "Sponsors",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Sponsors",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 16,
+              "fields": {
+                "desc_elemento": "TabPersonal",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_Tabpersonal",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 17,
+              "fields": {
+                "desc_elemento": "Training",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_training",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 18,
+              "fields": {
+                "desc_elemento": "Utilidades",
+                "fk_tabla_padre_id": 2,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Modulo_utilidades",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 19,
+              "fields": {
+                "desc_elemento": "Tipo de dato",
+                "fk_tabla_padre_id": 1,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Tipo_dato",
+                "mostrar_en_combos":0,
+                "maneja_lista":1,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 20,
+              "fields": {
+                "desc_elemento": "numerico",
+                "fk_tabla_padre_id": 19,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Tipo_dato_numerico",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 21,
+              "fields": {
+                "desc_elemento": "Atributo",
+                "fk_tabla_padre_id": 1,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Atributo",
+                "mostrar_en_combos":0,
+                "maneja_lista":1,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 22,
+              "fields": {
+                "desc_elemento": "Contraseña",
+                "fk_tabla_padre_id": 21,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Atributo_Contraseña",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 23,
+              "fields": {
+                "desc_elemento": "Tipo de Ayuda",
+                "fk_tabla_padre_id": 1,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"Tipo_Ayuda",
+                "mostrar_en_combos":0,
+                "maneja_lista":1,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 24,
+              "fields": {
+                "desc_elemento": "Manuales",
+                "fk_tabla_padre_id": 23,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"TA_Manuales",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 25,
+              "fields": {
+                "desc_elemento": "Ayudas",
+                "fk_tabla_padre_id": 23,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"TA_Ayudas",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 26,
+              "fields": {
+                "desc_elemento": "Tutoriales",
+                "fk_tabla_padre_id": 23,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"TA_Tutoriales",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 27,
+              "fields": {
+                "desc_elemento": "Preguntas Frecuentes",
+                "fk_tabla_padre_id": 23,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"TA_Preguntas",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 28,
+              "fields": {
+                "desc_elemento": "Tipo de Verificacion",
+                "fk_tabla_padre_id": 1,
+                "tipo_elemento": 1,
+                "permite_cambios":1,
+                "valor_elemento":"tipo_verificacion",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 29,
+              "fields": {
+                "desc_elemento": "Validar Cuenta",
+                "fk_tabla_padre_id": 28,
+                "tipo_elemento": 2,
+                "permite_cambios":1,
+                "valor_elemento":"tv_validar_cuenta",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 30,
+              "fields": {
+                "desc_elemento": "Recuperar Cuenta",
+                "fk_tabla_padre_id": 28,
+                "tipo_elemento": 2,
+                "permite_cambios":1,
+                "valor_elemento":"tv_recuperar_cuenta",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 31,
+              "fields": {
+                "desc_elemento": "Cambios en Cuenta",
+                "fk_tabla_padre_id": 28,
+                "tipo_elemento": 2,
+                "permite_cambios":1,
+                "valor_elemento":"tv_cambios_cuenta",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 32,
+          "fields": {
+            "desc_elemento": "Preguntas Secretas",
+            "fk_tabla_padre_id": 1,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"pregSecreta",
+            "mostrar_en_combos":1,
+            "maneja_lista":1,
+            "datos_adicional":"",
+            "tipo_dato":0  
+          }
+        },{
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 33,
+          "fields": {
+            "desc_elemento": "Cual es tu color Favorito?",
+            "fk_tabla_padre": 32,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "question_color",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        },{
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 34,
+          "fields": {
+            "desc_elemento": "Cual es el nombre de tu mascota?",
+            "fk_tabla_padre": 32,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "question_pet",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 35,
+          "fields": {
+            "desc_elemento": "Cual es tu comida favorita?",
+            "fk_tabla_padre": 32,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "question_food",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 36,
+          "fields": {
+            "desc_elemento": "Estado de Usuario",
+            "fk_tabla_padre": 1,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "status_user",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 1,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 38,
+          "fields": {
+            "desc_elemento": "Su cuenta ha sido suspendida para mas informacion contacte al soporte.",
+            "fk_tabla_padre": 36,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "user_account_suspended",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 39,
+          "fields": {
+            "desc_elemento": "Su cuenta ha sido bloqueada por exceder el numero maximo de intentos de inicio de sesion. Intente recuperar su cuenta en la opcion de 'olvido de contrañsea o cuenta bloqueada'." ,
+            "fk_tabla_padre": 36,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "user_account_blocked",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 40,
+          "fields": {
+            "desc_elemento": "Logueado Correctamente" ,
+            "fk_tabla_padre": 36,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "user_active",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 41,
+          "fields": {
+            "desc_elemento": "Tipo de Atributo",
+            "fk_tabla_padre": 1,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Tipo_Atributo",
+            "mostrar_en_combos": 0,
+            "maneja_lista": 1,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 42,
+          "fields": {
+            "desc_elemento": "Texto",
+            "fk_tabla_padre": 41,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Tipo_Atributo_Texto",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"&#xf068;",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 43,
+          "fields": {
+            "desc_elemento": "Texto Largo",
+            "fk_tabla_padre": 41,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Tipo_Atributo_Texto_Largo",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"&#xf0c9;",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 44,
+          "fields": {
+            "desc_elemento": "Lista",
+            "fk_tabla_padre": 41,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Tipo_Atributo_Lista",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"&#xf13a;",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 45,
+          "fields": {
+            "desc_elemento": "Seleccion",
+            "fk_tabla_padre": 41,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Tipo_Atributo_Seleccion",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"&#xf10c;",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 46,
+          "fields": {
+            "desc_elemento": "Seleccion Multiple",
+            "fk_tabla_padre": 41,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Tipo_Atributo_Seleccion_Multiple",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"&#xf046;",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 47,
+          "fields": {
+            "desc_elemento": "Fecha",
+            "fk_tabla_padre": 41,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Tipo_Atributo_Fecha",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"&#xf274;",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 48,
+          "fields": {
+            "desc_elemento": "Rango",
+            "fk_tabla_padre": 41,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Tipo_Atributo_Rango",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"&#xf162;",
+            "tipo_dato":0
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 49,
+          "fields": {
+            "desc_elemento": "Categoria",
+            "fk_tabla_padre_id": 1,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"Categoria",
+            "mostrar_en_combos":0,
+            "maneja_lista":1,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 50,
+          "fields": {
+            "desc_elemento": "Ritmo",
+            "fk_tabla_padre_id": 1,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"Ritmo_Capacitacion",
+            "mostrar_en_combos":0,
+            "maneja_lista":1,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk":51 ,
+          "fields": {
+            "desc_elemento": "Diario",
+            "fk_tabla_padre_id": 50,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"Diario_ritmo",
+            "mostrar_en_combos":1,
+            "maneja_lista":0,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk":52 ,
+          "fields": {
+            "desc_elemento": "Semanal",
+            "fk_tabla_padre_id": 50,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"Semanal_ritmo",
+            "mostrar_en_combos":1,
+            "maneja_lista":0,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk":53 ,
+          "fields": {
+            "desc_elemento": "Quincenal",
+            "fk_tabla_padre_id": 50,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"Quincenal_ritmo",
+            "mostrar_en_combos":1,
+            "maneja_lista":0,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        }
+        ,
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk":54 ,
+          "fields": {
+            "desc_elemento": "Mensual",
+            "fk_tabla_padre_id": 50,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"Mensual_ritmo",
+            "mostrar_en_combos":1,
+            "maneja_lista":0,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk":55,
+          "fields": {
+            "desc_elemento": "Trimestral",
+            "fk_tabla_padre_id": 50,
+            "tipo_elemento": 1,
+            "permite_cambios":1,
+            "valor_elemento":"Trimestral_ritmo",
+            "mostrar_en_combos":1,
+            "maneja_lista":0,
+            "datos_adicional":"",
+            "tipo_dato":0
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 56,
+          "fields": {
+            "desc_elemento": "Logueado Correctamente, cuenta no verificada" ,
+            "fk_tabla_padre": 36,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "user_active_unverified",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 57,
+          "fields": {
+            "desc_elemento": "Credenciales Vencidas, por seguridad debe cambiar sus claves de acceso." ,
+            "fk_tabla_padre": 36,
+            "tipo_elemento": "0",
+            "permite_cambios": 1,
+            "valor_elemento": "user_password_expired",
+            "mostrar_en_combos": 1,
+            "maneja_lista": 0,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 58,
+              "fields": {
+                "desc_elemento": "Credenciales vencidas",
+                "fk_tabla_padre_id": 28,
+                "tipo_elemento": 2,
+                "permite_cambios":1,
+                "valor_elemento":"tv_cambio_clave",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+          "model": "App.ConfTablasConfiguracion",
+          "pk": 59,
+          "fields": {
+            "desc_elemento": "Status",
+            "fk_tabla_padre": 1,
+            "tipo_elemento": "1",
+            "permite_cambios": 1,
+            "valor_elemento": "Status_global",
+            "mostrar_en_combos": 0,
+            "maneja_lista": 1,
+            "datos_adicional":"",
+            "tipo_dato":0
+
+          }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk": 60,
+              "fields": {
+                "desc_elemento": "Activo",
+                "fk_tabla_padre_id": 59,
+                "tipo_elemento": 2,
+                "permite_cambios":1,
+                "valor_elemento":"Status_activo",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+        },
+        {
+            "model": "App.ConfTablasConfiguracion",
+              "pk":61 ,
+              "fields": {
+                "desc_elemento": "Inactivo",
+                "fk_tabla_padre_id": 59,
+                "tipo_elemento": 2,
+                "permite_cambios":1,
+                "valor_elemento":"Status_inactivo",
+                "mostrar_en_combos":1,
+                "maneja_lista":0,
+                "datos_adicional":"",
+                "tipo_dato":0
+              }
+            },
+            {
+                "model": "App.ConfTablasConfiguracion",
+                  "pk":62 ,
+                  "fields": {
+                    "desc_elemento": "Suspendido",
+                    "fk_tabla_padre_id": 59,
+                    "tipo_elemento": 2,
+                    "permite_cambios":1,
+                    "valor_elemento":"Status_suspendido",
+                    "mostrar_en_combos":1,
+                    "maneja_lista":0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                    "model": "App.ConfTablasConfiguracion",
+                      "pk":63 ,
+                      "fields": {
+                        "desc_elemento": "Desincorporado",
+                        "fk_tabla_padre_id": 59,
+                        "tipo_elemento": 2,
+                        "permite_cambios":1,
+                        "valor_elemento":"Status_desincorporado",
+                        "mostrar_en_combos":1,
+                        "maneja_lista":0,
+                        "datos_adicional":"",
+                        "tipo_dato":0
+                      }
+                },
+
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 64,
+                  "fields": {
+                    "desc_elemento": "Concepto Pagos",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 0,
+                    "valor_elemento": "concepto_pgs",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 65,
+                  "fields": {
+                    "desc_elemento": "Diesmos",
+                    "fk_tabla_padre": 64,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "diesmos_pgs",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 66,
+                  "fields": {
+                    "desc_elemento": "Ofrndas",
+                    "fk_tabla_padre": 64,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "ofrendas_pgs",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 67,
+                  "fields": {
+                    "desc_elemento": "Apadrinamiento",
+                    "fk_tabla_padre": 64,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "apadnmto_pgs",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 68,
+                  "fields": {
+                    "desc_elemento": "Metodos de Pago",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 0,
+                    "valor_elemento": "method_pgs",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 69,
+                  "fields": {
+                    "desc_elemento": "PayPal",
+                    "fk_tabla_padre": 68,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "paypal_pgs",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 70,
+                  "fields": {
+                    "desc_elemento": "Tarjeta de Credito",
+                    "fk_tabla_padre": 68,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "trj_cdto_pgs",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 71,
+                  "fields": {
+                    "desc_elemento": "Transferencia",
+                    "fk_tabla_padre": 68,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "transf_pgs",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":72,
+                  "fields": {
+                    "desc_elemento": "Tipo Componente",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 0,
+                    "valor_elemento": "Tipo_Componente",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":73,
+                  "fields": {
+                    "desc_elemento": "Leccion",
+                    "fk_tabla_padre": 72,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Componente_Leccion",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":74,
+                  "fields": {
+                    "desc_elemento": "Evaluacion",
+                    "fk_tabla_padre": 72,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Componente_Evaluacion",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":75,
+                  "fields": {
+                    "desc_elemento": "Tarea",
+                    "fk_tabla_padre": 72,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Componente_Tarea",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":76,
+                  "fields": {
+                    "desc_elemento": "Foro",
+                    "fk_tabla_padre": 72,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Componente_Foro",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":77,
+                  "fields": {
+                    "desc_elemento": "Seminario",
+                    "fk_tabla_padre": 72,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Componente_Seminario",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":78,
+                  "fields": {
+                    "desc_elemento": "Sesiones",
+                    "fk_tabla_padre": 72,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Componente_Sesiones",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":79,
+                  "fields": {
+                    "desc_elemento": "Tipo Contenido",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Contenido",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":80,
+                  "fields": {
+                    "desc_elemento": "pdf",
+                    "fk_tabla_padre": 79,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_pdf",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":81,
+                  "fields": {
+                    "desc_elemento": "video",
+                    "fk_tabla_padre": 79,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_video",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":82,
+                  "fields": {
+                    "desc_elemento": "audio",
+                    "fk_tabla_padre": 79,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_audio",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":83,
+                  "fields": {
+                    "desc_elemento": "imagen",
+                    "fk_tabla_padre": 79,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_imagen",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":84,
+                  "fields": {
+                    "desc_elemento": "texto",
+                    "fk_tabla_padre": 79,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_texto",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 85,
+                  "fields": {
+                    "desc_elemento": "Lista Externa",
+                    "fk_tabla_padre": 41,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Atributo_Lista_Externa",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 1,
+                    "datos_adicional":"&#xf24d;",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 86,
+                  "fields": {
+                    "desc_elemento": "Hijos Lista",
+                    "fk_tabla_padre": 85,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Atributo_Hijos_Lista",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional": {"Instituto de Estudio": "Instituto de Estudio", "Empresas": "Empresas", "Operadoras Telefonicas": "Operadoras Telefonicas", "Codigo Zona Postal": "Codigo Zona Postal"},
+                    "tipo_dato":0
+
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 87,
+                  "fields": {
+                    "desc_elemento": "Inscripciones Eventos",
+                    "fk_tabla_padre": 64,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "in_evto_pgs",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+                  }
+                },
+                {"model": "App.ConfTablasConfiguracion",
+                "pk": 88,
+                  "fields": {
+                    "desc_elemento": "Cripto Moneda",
+                    "fk_tabla_padre": 68,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "cripto_pgs",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"&#xf162;",
+                    "tipo_dato":0
+
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk": 89,
+                  "fields": {
+                    "desc_elemento": "Papelera",
+                    "fk_tabla_padre_id": 49,
+                    "tipo_elemento": 1,
+                    "permite_cambios":1,
+                    "valor_elemento":"Categoria_papelera",
+                    "mostrar_en_combos":0,
+                    "maneja_lista":0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":90,
+                  "fields": {
+                    "desc_elemento": "Calificion",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Calificion",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },{
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":91,
+                  "fields": {
+                    "desc_elemento": "Aprobado",
+                    "fk_tabla_padre": 90,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Approved",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },{
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":92,
+                  "fields": {
+                    "desc_elemento": "Reprobado",
+                    "fk_tabla_padre": 90,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Reprobado",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":93,
+                  "fields": {
+                    "desc_elemento": "Tipo duracion",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Duracion",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },{
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":94,
+                  "fields": {
+                    "desc_elemento": "Dias",
+                    "fk_tabla_padre": 93,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Dias",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },{
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":95,
+                  "fields": {
+                    "desc_elemento": "Horas",
+                    "fk_tabla_padre": 93,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Horas",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },{
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":96,
+                  "fields": {
+                    "desc_elemento": "Minutos",
+                    "fk_tabla_padre": 93,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Minutoss",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":97,
+                  "fields": {
+                    "desc_elemento": "Tipo Pregunta",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tipo_Pregunta",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":98,
+                  "fields": {
+                    "desc_elemento": "VoF",
+                    "fk_tabla_padre": 97,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "VoF",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":99,
+                  "fields": {
+                    "desc_elemento": "Simple",
+                    "fk_tabla_padre": 97,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Simple",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":100,
+                  "fields": {
+                    "desc_elemento": "Multiple",
+                    "fk_tabla_padre": 97,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Multiple",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":101,
+                  "fields": {
+                    "desc_elemento": "Parrafo",
+                    "fk_tabla_padre": 97,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Parrafo",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":102,
+                  "fields": {
+                    "desc_elemento": "asociacion",
+                    "fk_tabla_padre": 97,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "asociacion",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                }
+                ,
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":103,
+                  "fields": {
+                    "desc_elemento": "completar",
+                    "fk_tabla_padre": 97,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": " completar",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":104,
+                  "fields": {
+                    "desc_elemento": "Status Pagos",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 0,
+                    "valor_elemento": "statusPaymts",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":105,
+                  "fields": {
+                    "desc_elemento": "Confirmado",
+                    "fk_tabla_padre": 104,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "conf_paymts",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":106,
+                  "fields": {
+                    "desc_elemento": "En Revision",
+                    "fk_tabla_padre": 104,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "rev_paymts",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":107,
+                  "fields": {
+                    "desc_elemento": "Roles Usuario",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Roles",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":108,
+                  "fields": {
+                    "desc_elemento": "Admin",
+                    "fk_tabla_padre": 107,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Admin",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":109,
+                  "fields": {
+                    "desc_elemento": "Estudiante",
+                    "fk_tabla_padre": 107,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Estudiante",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":110,
+                  "fields": {
+                    "desc_elemento": "Lider",
+                    "fk_tabla_padre": 107,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Lider",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":111,
+                  "fields": {
+                    "desc_elemento": "Motivo Desincorporacion",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "1",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Motivo_Desincorpora",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":112,
+                  "fields": {
+                    "desc_elemento": "Cambio de Residencia",
+                    "fk_tabla_padre": 111,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Motivo_Cambio",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":113,
+                  "fields": {
+                    "desc_elemento": "Motivos Personales",
+                    "fk_tabla_padre": 111,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Motivo_Personal",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":114,
+                  "fields": {
+                    "desc_elemento": "Interesado",
+                    "fk_tabla_padre": 107,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Interesado",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":115,
+                  "fields": {
+                    "desc_elemento": "Tipo de transaccion",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Tp_transaccion",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":116,
+                  "fields": {
+                    "desc_elemento": "Cambio de rol",
+                    "fk_tabla_padre": 115,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Cambio_rol",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":117,
+                  "fields": {
+                    "desc_elemento": "Cambio Contraseña",
+                    "fk_tabla_padre": 115,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Cambio_contraseña",
+                    "mostrar_en_combos": 1,
+                    "maneja_lista": 0,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                },
+                {
+                  "model": "App.ConfTablasConfiguracion",
+                  "pk":118,
+                  "fields": {
+                    "desc_elemento": "Reportes",
+                    "fk_tabla_padre": 1,
+                    "tipo_elemento": "2",
+                    "permite_cambios": 1,
+                    "valor_elemento": "Reportes_topicos",
+                    "mostrar_en_combos": 0,
+                    "maneja_lista": 1,
+                    "datos_adicional":"",
+                    "tipo_dato":0
+                  }
+                }
+]

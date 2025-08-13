@@ -1,0 +1,259 @@
+{% extends "layouts/base.html" %}
+{% load i18n %}
+{% block title %}{% endblock %} 
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}{% endblock stylesheets %}
+
+{% block content %}
+
+	<div class="content">
+		<div class="page-inner">
+			<div class="page-header">
+				<h4 class="page-title">Notificaciones</h4>
+				<ul class="breadcrumbs">
+					<li class="nav-home">
+						<a href="{% url 'Dashboard' %}">
+							<i class="flaticon-home"></i>
+						</a>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<span>Notificaciones</span>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<a href="#">Gestionar Notificaciones</a>
+					</li>
+				</ul>
+			</div>
+			<div class="page-category">
+        		
+				<div class="card"> 
+				<form id="formNotificacion" class="form">	       
+				<main class="card-body is-loading-lg">
+                  
+				</main>
+				<div class="modal-footer">
+        
+					<a id="savepost" onclick="clickGuardar()" class="btn btn-primary">GUARDAR<i class="fas fa-save ml-2"></i></a>
+				 </div>
+			   </form>
+					
+  
+      		</div>
+		</div>
+	</div>
+
+{% endblock content %}
+	
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<script>
+	let query="";
+
+	let valor=0;
+	const renderContent = ()=>{
+		document.querySelector("main.card-body").classList.add("is-loading")
+		fetch("{% url 'RenderNotificaciones'%}", {
+		   ...fetchObject,
+		   body: JSON.stringify({
+			  query
+			  
+		   })
+		})
+		.then(async(res)=>{
+		   result = await res.text()
+		   document.querySelector("main.card-body").classList.remove("is-loading")
+		   document.querySelector("main.card-body").innerHTML = result
+		  // await renderLista("{% url 'RenderComborecurso'%}")
+		   
+			
+		  
+		})
+	 }
+	renderContent()
+	
+	const renderLista = (url,id)=>{
+	
+		return fetch(url, {
+			...fetchObject,
+			 body: JSON.stringify({
+				method: "Show",
+				pk:id,
+			 })
+		  })
+			 .then(async (res) => {
+				document.getElementById("sectionDetailed").innerHTML = await res.text()
+			
+			})
+			 
+	 }
+	 const renderEspecifico = (url)=>{
+	
+		return fetch(url, {
+			...fetchObject,
+			 body: JSON.stringify({
+				method: "Showrol"
+				
+			 })
+		  })
+			 .then(async (res) => {
+				document.getElementById("sectionDetailed").innerHTML = await res.text()
+			
+			})
+			 
+	 }
+	 const renderListavarias = (id)=>{
+	
+		fetch("{% url 'RenderComborecurso'%}", {
+		   ...fetchObject,
+			body: JSON.stringify({
+			   method: "Hijos",
+			   pk:id,
+			   
+			})
+		 })
+			.then(async (res) => {
+			   document.getElementById("sectionDetailed").innerHTML = await res.text()
+			   const combogroup = document.getElementById("categoryProgram");
+			   combogroup.disabled= false;
+			   const toggle = document.getElementById("chec_destino1")	
+			   toggle.checked=true;
+			})
+			
+	}
+	function cambiar_comb() {
+	   
+	   const varia= document.getElementById("categoryProgram").value;
+	   renderListavarias(varia)
+	   renderli(varia,"grupo")
+   
+   }
+  function combotipo(){
+	const varia= document.getElementById("Tipo_Notificacion").value;
+	
+	if (varia == 3){
+		renderLista("{% url 'RenderComborecurso'%}")
+	}
+    
+	else{
+		if (varia == 1){
+			renderEspecifico("{% url 'RenderComborecurso'%}")
+		}
+		else{
+		const limpiar=document.getElementById("sectionDetailed").innerHTML=""
+		}
+	}
+	
+  }
+function combopublic(){
+	const varia= document.getElementById("categorys").value;
+	
+		return fetch("{% url 'RenderComborecurso'%}", {
+			...fetchObject,
+			 body: JSON.stringify({
+				method: "Showpublic",
+				id:varia
+			 })
+		  })
+			 .then(async (res) => {
+				document.getElementById("section").innerHTML = await res.text()
+			
+			})
+	
+}
+const renderli = (pk,tip)=>{
+	document.querySelector("#rendertipo").classList.add("is-loading")
+	fetch("{% url 'destinatarios'%}", {
+	   ...fetchObject,
+	   body: JSON.stringify({
+		  type:tip,
+		  id:pk
+
+		 
+	   })
+	})
+	.then(async(res)=>{
+	   result = await res.text()
+	   document.querySelector("#rendertipo").classList.remove("is-loading")
+	   document.querySelector("#rendertipo").innerHTML = result
+	})
+}
+function renderizadorol(tipo){
+	const varia= document.getElementById("comboGroup").value;
+	renderli(varia,tipo)
+	
+}
+const renderNames = ()=>{
+	document.querySelector("#rendertipo").classList.add("is-loading")
+	fetch("{% url 'destinatarios'%}", {
+	   ...fetchObject,
+	   body: JSON.stringify({
+		  type:"busqueda",
+		  id
+		  
+	   })
+	})
+	.then(async(res)=>{
+	   result = await res.text()
+	   document.querySelector("#rendertipo").classList.remove("is-loading")
+	   document.querySelector("#rendertipo").innerHTML = result
+	   
+	   
+		
+	  
+	})
+ }
+const searchFor = (text) =>{
+	let output = text.trim()
+	if(output.length > 20) return
+	id = output
+	
+	renderNames()
+}
+function buscanombre(){
+	const varia= document.getElementById("txtSearch2").value;
+	searchFor(varia)
+}
+
+
+   
+function clickGuardar(){
+	setLoading()
+	const formSave = document.getElementById("formNotificacion")
+	
+	const dataForm = new FormData(formSave);
+	  const data = {}
+	  for (var [key, value] of dataForm.entries()) {
+		 data[key] = value
+	  }
+	  console.log(data)
+	  fetch("{% url 'mostrarmensaje' %}",{
+		...fetchObject,
+		body: JSON.stringify({
+			metodo:"guardar",
+			data
+	  
+		}) 
+	}).then( async (res)=>{
+	
+		const text = JSON.parse(await res.text())
+		if (text.message == "error") makeMessage(4, "{% translate 'Error' %}", "{% translate 'Ha ocurrido un error y no se pudo procesar su solicitud' %}", 'fa fa-exclamation-triangle')
+		else  makeMessage(1, "{% translate 'Muy Bien!' %}", "{% translate 'Registro guardado' %}", "fa fa-check")
+        stopLoading()
+		location.reload()
+		
+	}).then( ()=>{
+		
+		
+	})
+
+
+}
+	</script>
+{% endblock javascripts %}

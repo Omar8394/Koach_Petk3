@@ -1,0 +1,92 @@
+<div class="modal-content">
+    <div class="modal-header">
+       <h5 class="modal-title">Editar Notificacion</h5>
+       <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+       </button>
+    </div>
+    <form id="formActividad" class="form">
+       <div class="modal-body">
+          <div id="sectionGeneral">
+            <div class="form-group ">
+                <label id="modalidad" for="urlProgra" class="col-form-label" >Tipo de Notificacion</label>
+                <select class="form-control" name="Tipo_Notificacion" id="Tipo_Notificacion" onchange="combotipo({{notificaciones.pk}})"
+                > 
+                   <option value="null" selected>Seleccione una opcion</option>
+                   <option value="1" {% if notificaciones.tipo_mensaje == "1" %}selected{% endif %} >Especifico</option> 
+                   <option value="2" {% if notificaciones.tipo_mensaje == "2" %}selected{% endif %} >General</option>
+                   <option value="3" {% if notificaciones.tipo_mensaje == "3" %}selected{% endif %} >Nodo</option>
+                </select> 
+            </div>
+            <div class="form-group ">
+                <label id="modalidad" for="urlProgra" class="col-form-label" >Nivel de Advertencia</label>
+                <select class="form-control" name="Flag_mensaje" id="Flag_mensaje" 
+                > 
+                   <option value="null" selected>Seleccione una opcion</option>
+                   <option value="1" {% if notificaciones.flag_mensaje == "1" %}selected{% endif %} >Critico</option> 
+                   <option value="2" {% if notificaciones.flag_mensaje == "2" %}selected{% endif %} >Advertencia</option>
+                   <option value="3"  {% if notificaciones.flag_mensaje == "3" %}selected{% endif %}>Normal</option>
+                </select> 
+            </div>
+            
+            <div class="form-group ">
+                <label id="modalidad" for="urlProgra" class="col-form-label" >Modalidad Notificacion</label>
+                <select class="form-control" name="Modalidad_Notificacion" id="Modalidad_Notificacion" 
+                > 
+                   <option value="null" >Seleccione una opcion</option>
+                  {% for item in combomodalidad %}
+                   <option value='{{item.pk}}' {% if notificaciones.fk_modalidad_notificacion_id == item.pk %}selected{% endif %}  >{{item.desc_elemento}}</option>
+                  {% endfor %}
+                </select> 
+            </div>
+            <div class="form-group ">
+               <div class="custom-control custom-checkbox ml-2">
+                  <input type="radio"  name="checkDurationE" id="checkDurationE" {% if notificaciones.tipo_mensaje == '1' %}checked {% else %}disabled{% endif %} value="1">
+                  <label for="checkDurationC">Especifico</label>
+               </div>
+               <div class="custom-control custom-checkbox ml-2">
+                  <input type="radio"  name="checkDurationE" id="checkDurationES" {% if notificaciones.tipo_mensaje == '2' %}checked {% else %}disabled{% endif %} value="2">
+                  <label  for="checkDurationD">General</label>
+               </div>
+               <div class="custom-control custom-checkbox ml-2">
+                  <input type="radio"  name="checkDurationE" id="checkDurationET" {% if notificaciones.tipo_mensaje == '3' %}checked {% else %}disabled{% endif %} value="3">
+                  <label for="checkDurationD">Nodo</label>
+               </div>
+              </div>
+              <div id="renderizar">
+
+              </div>
+            
+            <div class="form-group ">
+             <div class="custom-control custom-checkbox ml-2">
+                <input type="checkbox" class="custom-control-input" name="checkDurationC" id="checkDurationC" {% if notificaciones.marca_eliminar == 1 %}checked{% endif %} >
+                <label class="custom-control-label" for="checkDurationC">Requiere respuesta</label>
+             </div>
+             <div class="custom-control custom-checkbox ml-2">
+                <input type="checkbox" class="custom-control-input" name="checkDurationD" id="checkDurationD" {% if notificaciones.marca_eliminar == 1 %}checked{% endif %} >
+                <label class="custom-control-label" for="checkDurationD">Marca Eliminar</label>
+             </div>
+            </div>
+            <input  type="text" id="txtSearch3" name="txtSearch3" class="form-control" placeholder="Url Anexo" value={{notificaciones.url_anexo}}>
+            <input  type="text" id="txtSearch2" name="txtSearch2" class="form-control" placeholder="Titulo Notificacion" value={{notificaciones.titulo_notificacion}}>
+           
+            <textarea class="form-control" name="message" id="text_mensaje" rows="5" placeholder="Descripcion Notificacion" >{{notificaciones.descripcion_texto}}</textarea>
+            
+            
+            
+            
+          </div>
+            
+          </div>
+         
+        
+       
+         
+      
+       <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-dismiss="modal"><i
+                class="fas fa-arrow-left mr-2"></i>Back</button>
+          <button type="submit" class="btn btn-primary">Save<i class="fas fa-save ml-2"></i></button>
+       </div>
+    </form>
+ </div>

@@ -1,0 +1,545 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{% endblock %} 
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}
+	<link rel="stylesheet" href="/static/assets/css/swiper_bundle.css">
+	<link rel="stylesheet" href="/static/assets/css/animate.min.css">
+	<style>
+		
+		.contened{
+			width: 90%;
+			padding: 10px 40px;
+			overflow: hidden;
+			width: 100%;
+			position: relative;
+			margin-right: auto;
+			margin-left: auto;
+
+		}
+		.contened .swiper-container{
+			width: 100%;
+			height: 100%;
+		}
+		.contened .swiper-slide {
+			position: relative;
+			text-align: center;
+			font-size: 18px;
+			background: #cab0b0;
+			border-radius: 15px;
+			text-align: start;
+			box-shadow: 0px 4px 4px rgba(196, 196, 196, 0.25);
+		
+		}
+		.contened .swiper-slide img{
+			display: block;
+			width: 100%;
+			height: 180px;
+			object-fit: cover;
+			border-top-left-radius: 15px;
+			border-top-right-radius: 15px;
+
+		}
+		.contened .swiper-slide .card-description{
+			padding:1rem 1rem;
+		}
+		.contened .swiper-slide .card-title,.contened .swiper-slide .card-text{
+			margin-bottom: .5rem;
+		}
+		.contened .swiper-slide .card-link,.contened .swiper-slide .card-text{
+			text-align: center;
+		}
+		.contened .swiper-slide .card-link a{
+			text-decoration: none;
+			
+		}
+
+		.contened .swiper-slide .card-link a:hover {
+			color: #fff;
+			
+		}
+		.swiper-button-next{
+			right: 2px !important;
+		}
+		.swiper-button-prev{
+			left: 2px !important;
+		}
+		.swiper-button-next, .swiper-button-prev{
+			position:absolute !important;
+		}
+		/* block codigo css para btn */
+		.btn-radius{
+			border: 3px solid rgba(100, 100, 100, 0.1);
+			border-radius: 3rem;
+			color: #fff;
+			cursor: pointer;
+			padding: 1px 10px;
+			width: 130px;
+			transition: 0.6s;
+		}
+		.btn-radius:hover{
+			background-position: right;
+		}
+		.card-header .sub-titulo{
+			margin-left: 50px;
+		}
+
+		#messMetodopgs h1{
+			padding: 0 !important;
+			color: black;
+		}
+
+		#messMetodopgs {
+			border: 3px solid #df0808;
+			border-radius: .3em;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		#messMetodopgs i {
+			font-size: 35px;
+		}
+		
+
+		/* endblock */
+	</style>
+	<script src="https://kit.fontawesome.com/ac9caf18b7.js" crossorigin="anonymous"></script>
+{% endblock stylesheets %}
+
+{% block content %}
+
+	<div class="content">
+		<div class="page-inner">
+			<div class="page-header">
+				<h4 class="page-title">Starter page</h4>
+				<ul class="breadcrumbs">
+					<li class="nav-home">
+						<a href="{% url 'Dashboard' %}">
+							<i class="flaticon-home"></i>
+						</a>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<span>Module name</span>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<a href="#">Page 1</a>
+					</li>
+				</ul>
+			</div>
+			<div class="page-category">
+        		<div class="card mt-4">
+					<div class="card-header">
+						
+						<!--Combo-box Programs-->
+						<div class="form-row" style="margin-left:45px !important;">
+							<div class="form-group col-6">
+							   <label for="c_metodo_pgs" class="col-form-label">Concepto de Pago</label>
+							   <select class="form-control" name="c_metodo_pgs" id="c_metodo_pgs" required >
+								  <option value="null">Seleccionar</option>
+								  {% for item in concepto_pgs %}
+								  
+								  <option value={{item.valor_elemento}} id="">{{item.desc_elemento}}</option>
+								  
+								  {% endfor%}
+							   </select>
+							</div>
+							<div class="form-group col-6">
+
+								<label for="fechaAutorizado" class="col-form-label">Fecha</label>
+								<input id="fechaAutorizado" name="fechaAutorizado" value={{fech_act}} type="date" class="form-control" style="padding-top:6px;" disabled>
+									
+							</div>
+						 </div>
+
+						 <h2 class="sub-titulo">Seleccine un Metodo de Pgo</h2>
+						<!-- Swiper -->
+						<div class="contened">
+							
+							<div class="swiper-container mySwiper">
+							
+								<div class="swiper-wrapper">
+									
+									{% for item in metodo_pgs%}
+										
+										<div class="swiper-slide">
+								
+											<div class="card-description">
+												<div class="card-title">
+													<h4>{{item.desc_elemento}}</h4>
+												</div>
+												<div class="card-text">
+													<h1 class=" animated animate__swing">Opcion {{ forloop.counter }}</h1>
+												</div>
+												<div class="card-link">
+													
+													<!-- <button class="btn-radius btn-mora" onclick="btn_concepto_pgs('{{id_metodo_pgs}}','{{item.valor_elemento}}')">Acceder</button> -->
+													<a href="javascript:void(0);" onclick="btn_concepto_pgs('{{item.valor_elemento}}')" class="btn-radius btn-mora">Click Aqui</a>
+												</div>
+											</div>
+
+										</div>
+									{% endfor %}
+								</div>
+							
+								
+
+							</div>
+							<div class="swiper-button-next"></div>
+							<div class="swiper-button-prev"></div>
+						</div>
+						<!-- Swiper JS -->
+					</div>
+					<main class="card-body is-loading-lg">
+						<div class="container-fluid p-3 my-3" id="messMetodopgs">
+							<h1 class="animated animate__bounceInRight">  Ningun Metodo de Pago Seleccionado </h1>
+							<i class="icon-close"></i>
+						</div>
+						
+						<div class="card shadow mb-4 mt-4">
+							<!-- Card Header - Dropdown -->
+							<div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+								<h2 class="m-0 font-weight-bold text-dark">Beneficiarios</h2>
+								<div class="dropdown no-arrow d-flex flex-row">
+									<a href="javascript:void(0);" id="add-boletin" class="btn-radius btn-azul mr-2" style="display:block;text-align:center;text-decoration:none;color:whitesmoke;" onclick="showModalPublic()"><span>Agregar</span></a>
+									<a href="javascript:void(0);" id="add-boletin" class="btn-radius btn-mora" style="display:block;text-align:center;text-decoration:none;color:whitesmoke;"><span>Eliminar</span></a>
+									
+								</div>
+							</div>
+							
+							<!-- Card Body -->
+							<div class="card-body" id="id_card_body">
+								
+								<div class="table-responsive">
+									<table class="table" id="TablePublic" width="100%" cellspacing="0">
+										<thead>
+											<tr>
+												<th>Name</th>
+												<th>Apellido</th>
+												<th class="text-center">seleccionar</th>
+												
+											</tr>
+										</thead>
+										
+										<tbody id="idtbody">
+
+
+											
+										</tbody>
+									</table>
+								</div>
+								
+							</div>
+						</div>
+
+						<div class="card shadow mb-4" id="formMonto">
+							
+						</div>
+					</main>
+				</div>
+      		</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="PublicModal" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+		<div id="PublicModalContent" class="modal-dialog  modal-dialog-centered" role="document" style="max-width:80%;">
+			<div class="modal-footer color-footer-modal">
+				<button type="button" class="btn btn-radius btn-naranja mr-auto" data-dismiss="modal"><i
+					class="fas fa-arrow-left mr-2"></i>Atras</button>
+				<button type="submit" class="btn btn-radius btn-azul" id="btn_guardar">Guardar<i class="fas fa-save ml-2" onclick="addtable_beneficiario()"></i></button>
+			</div>
+		</div>
+	</div>
+
+{% endblock content %}
+	
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+	<script>
+		// block variables
+		card_body = document.querySelector(".card-body")
+		id_card_body = document.querySelector("#id_card_body")
+		formMonto = document.querySelector("#formMonto")
+		messMetodopgs = document.querySelector('#messMetodopgs')
+		concepto_pg= document.querySelector('#c_metodo_pgs')
+		let id_metodo_pg=0
+		// fin block
+
+
+		// block conf_Swiper 
+		var swiper = new Swiper('.swiper-container', {
+			navigation: {
+			nextEl: '.swiper-button-next',
+			prevEl: '.swiper-button-prev'
+			},
+			slidesPerView: 1,
+			spaceBetween: 10,
+			// init: false,
+			pagination: {
+			el: '.swiper-pagination',
+			clickable: true,
+			},
+
+		
+			breakpoints: {
+			620: {
+				slidesPerView: 1,
+				spaceBetween: 20,
+			},
+			680: {
+				slidesPerView: 2,
+				spaceBetween: 40,
+			},
+			920: {
+				slidesPerView: 3,
+				spaceBetween: 40,
+			},
+			1240: {
+				slidesPerView: 3,
+				spaceBetween: 50,
+			},
+			} 
+		});
+		// endblock swiper
+		
+		const Table =()=>{
+			$('#TablePublic').DataTable({
+
+				"language":{
+				"processing": "Procesando...",
+				"lengthMenu": "Mostrar _MENU_ registros",
+				"zeroRecords": "No se encontraron resultados",
+				"emptyTable": "Ningún dato disponible en esta tabla",
+				"infoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+				"infoFiltered": "(filtrado de un total de _MAX_ registros)",
+				"search": "Buscar:",
+				"infoThousands": ",",
+				"loadingRecords": "Cargando...",
+				"paginate": {
+					"first": "Primero",
+					"last": "Último",
+					"next": "Siguiente",
+					"previous": "Anterior"
+				},
+				"aria": {
+					"sortAscending": ": Activar para ordenar la columna de manera ascendente",
+					"sortDescending": ": Activar para ordenar la columna de manera descendente"
+				}
+
+				}
+
+			});
+		}
+
+		Table()
+
+		function btn_concepto_pgs(id_metodo){
+	
+			id_metodo_pg=id_metodo
+
+			if(id_metodo =='paypal_pgs'){
+				messMetodopgs.style.border= "3px solid #0fdf08"
+				messMetodopgs.innerHTML = `<h1 class="animated animate__bounceInRight"> Paypal pago selecciondo </h1> <i class="icon-check"></i>`
+			
+			}
+
+			if(id_metodo == 'trj_cdto_pgs'){
+				messMetodopgs.style.border= "3px solid #0fdf08"
+				messMetodopgs.innerHTML = `<h1 class="animated animate__bounceInRight"> Tarjeta de Credito pago selecciondo </h1> <i class="icon-check"></i>`
+			}
+			
+			if(id_metodo == 'transf_pgs'){
+				
+				messMetodopgs.style.border= "3px solid #0fdf08"
+				messMetodopgs.innerHTML = `<h1 class="animated animate__bounceInRight"> Transferencia pago selecciondo </h1> <i class="icon-check"></i>`
+			
+			}
+			
+			if(id_metodo=='cripto_pgs'){
+				messMetodopgs.style.border= "3px solid rgb(242, 165, 16)"
+				messMetodopgs.innerHTML = `<h1 class="animated animate__bounceInRight"> En Mantenimiento </h1> <i class="icon-exclamation"></i>`
+			}
+			make_pago(id_metodo_pg)
+		}
+
+		// funciones para renderizar los formularios de metodos de pago
+
+		function make_pago(form_pg){
+			fetch("{% url 'get_formPayments'%}", {
+                ...fetchObject,           
+                body: JSON.stringify({
+                acceso:"show",
+				form_pg
+                })
+            })
+            .then(async(res)=>{
+                result = await res.text()
+                formMonto.innerHTML = result  
+				    
+                    
+            })
+		}
+
+		function metodo_pypal(){
+			fetch("{% url 'get_formPgPaypal'%}", {
+                ...fetchObject,           
+                body: JSON.stringify({
+                acceso:"show",
+                })
+            })
+            .then(async(res)=>{
+                result = await res.text()
+                card_body.innerHTML = result      
+                    
+            })
+		}
+
+		function metodo_tarjCredito(){
+
+		}
+
+		function metodo_criptomoneda(){
+
+		}
+		//  fin de block
+
+		// funcion para show modal para seleccionar public
+		const showModalPublic = () =>{
+			fetch("{% url 'get_buscarpublic'%}", {
+				...fetchObject,
+				body: JSON.stringify({
+					acceso:"buscar"
+						
+				})
+				
+			})
+			.then(async(res)=>{
+                result = await res.text()
+                PublicModalContent.innerHTML = result 
+				$('#TablePublicSelect').DataTable({
+
+					"language":{
+					"processing": "Procesando...",
+					"lengthMenu": "Mostrar _MENU_ registros",
+					"zeroRecords": "No se encontraron resultados",
+					"emptyTable": "Ningún dato disponible en esta tabla",
+					"infoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+					"infoFiltered": "(filtrado de un total de _MAX_ registros)",
+					"search": "Buscar:",
+					"infoThousands": ",",
+					"loadingRecords": "Cargando...",
+					"paginate": {
+						"first": "Primero",
+						"last": "Último",
+						"next": "Siguiente",
+						"previous": "Anterior"
+					},
+					"aria": {
+						"sortAscending": ": Activar para ordenar la columna de manera ascendente",
+						"sortDescending": ": Activar para ordenar la columna de manera descendente"
+					}
+
+					}
+
+				});
+				$("#PublicModal").modal("show")     
+                    
+            })
+			
+		}
+
+
+		// fin de block
+		let btn_guardar= document.querySelector("#btn_guardar")
+
+		btn_guardar.addEventListener('click', ()=>{
+			// console.log("Cristo Santo Santo Santo")
+			$("#PublicModal").modal("hide")	
+		})
+		// variables para buscar publico
+		idCheckbox=[]
+		let idtbody= document.querySelector('#idtbody')
+		// fin block
+		function addtable_beneficiario(){
+			
+            cont = $('input[type=checkbox]').length;
+        
+			console.log(cont)
+            $('input:checked').each(function(indice, op) {
+
+                if (idCheckbox.includes($(op).attr('data-idchecked'))){
+                      
+                }else{
+					idCheckbox.push($(op).attr('data-idchecked'))
+				}
+
+            });
+			
+			$("#PublicModal").modal("hide")
+
+			
+			fetch("{% url 'get_contenido_tab_beneficiario'%}", {
+                ...fetchObject,           
+                body: JSON.stringify({
+                acceso:"show",
+				idCheckbox,
+                })
+            })
+            .then(async(res)=>{
+                result = await res.text()
+                id_card_body.innerHTML = result 
+				$(document).ready(Table())
+            })
+
+		}
+
+		function inicio(){
+			// window.location.href = "{% url 'payments' %}"
+		}
+
+		const makeTransf =()=>{
+			const id_concepto_pg = concepto_pg.value
+			const formSave = document.getElementById("formSave")
+            formSave.addEventListener("submit", (e) => {
+               e.preventDefault()
+               console.log(idCheckbox)
+			   const formData = new FormData(formSave);
+			   const data = {}
+				for (var [key, value] of formData.entries()) {
+					data[key] = value
+				}
+				console.log(id_concepto_pg)
+				console.log(JSON.stringify(data))
+				console.log(id_metodo_pg)
+				fetch("{% url 'get_sava_transferencia' %}", {
+                ...fetchObject,
+                    body: JSON.stringify({
+						acceso:"save",
+                    	idCheckbox,
+						data,
+                        id_concepto_pg,
+						id_metodo_pg
+                    })
+				})
+				.then(async(res)=>{
+					
+					const text = JSON.parse(await res.text())
+					if (text.message == "error") alerta(1)
+					else alertaMensajitos(8,"Ok","Registro fue guardado satisfactoriamente!"); setTimeout(() => window.location.href = "{% url 'payments' %}", 700) 			
+				})
+				
+            })
+
+			
+			
+		}
+
+	</script>
+{% endblock javascripts %}

@@ -1,0 +1,499 @@
+{% extends "layouts/base.html" %}
+{% load i18n %}
+{% block title %}{% endblock %} 
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}{% endblock stylesheets %}
+
+{% block content %}
+
+	<div class="content">
+		<div class="page-inner">
+			<div class="page-header">
+				<h4 class="page-title">Starter page</h4>
+				<ul class="breadcrumbs">
+					<li class="nav-home">
+						<a href="{% url 'Dashboard' %}">
+							<i class="flaticon-home"></i>
+						</a>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<span>Module name</span>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<a href="#">Page 1</a>
+					</li>
+				</ul>
+			</div>
+			<div class="page-category">
+                <div class="form-row d-flex justify-content-center">
+                    <div class="card mt-3" style="width: 80rem;" >
+                        
+                            </div>                                    
+                        </div>
+                        <div class="card-body" id="tabQuestions">
+                            <div class="form-row text-center">
+                                <div class="form-group col-md-12">
+                                    <div class="table-responsive">
+                                        <table class="table table-borderless table-striped table-hover text-center table-component-like ">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        N°
+                                                    </th>
+                                                    <th>
+                                                       Titulo Notificacion
+                                                    </th>
+                                                    <th>
+                                                       Descripcion Notificacion
+                                                    </th>
+                                                    <th>
+                                                      Fecha notificacion
+                                                    </th>
+                                                    <th>
+                                                       Tipo notificacion 
+                                                    </th>
+                                                    <th>
+                                                        Acciones
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody  id="tableContent">
+                                            {% for grupo in matriculasList %}
+                                            <tr>
+                                               
+                                                <td>
+                                                    {{grupo.pk}}
+                                                </td>
+
+
+                                            <td>
+                                                {{grupo.titulo_notificacion}}
+                                            </td>
+                                           
+                                            <td>
+                                                {{grupo.descripcion_texto}}
+                                            </td>
+                                            <td>
+                                                {{grupo.fecha_notificacion}}
+                                            </td>
+                                            <td>
+                                                {% if grupo.tipo_mensaje == "1" %}
+                                                 Especifico
+                                                 {% elif  grupo.tipo_mensaje == "2" %}
+                                                 General
+                                                 {% elif grupo.tipo_mensaje == "3" %}
+                                                 Nodo
+                                                {% endif %}
+                                                
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                             
+                                                    <a onclick="chooseModal('{{grupo.pk}}')"   type="button" class="btn btn-icon btn-sm btn-danger ml-1" data-toggle="tooltip"  data-placement="top" title="Editar Notificacion">
+                                                   
+                                                        <i class="fas fa fa-list"></i>
+                                                    </a>
+                                                     <button onclick="openDeleteNotifi('{{grupo.pk}}')" type="button" class="btn btn-icon btn-sm btn-danger ml-1" data-toggle="tooltip"  data-placement="top" title="Eliminar Notificacion" >
+                                                       
+                                                        <i class="fas fa-trash"></i>
+                                                     </button>
+                                              
+
+                                              
+                                                </div>
+                                             </td>
+                                             
+                                             
+                                            
+                                        
+                                            
+                                         </td>
+                                         
+                                            </tr>
+                                            {% endfor %}
+                                             
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                    <div class="card-footer">
+                          
+                           
+    
+                                        <nav aria-label="Page navigation example">
+                                            <ul class="pagination justify-content-center">
+                                            {% if matriculasList.has_previous %}
+                                                <li class="page-item">
+                                                    <a class="page-link" href="?page=1">&laquo; First</a>
+                
+                                                </li>
+                                                <li class="page-item">
+                                                    <a class="page-link" href="?page={{ matriculasList.previous_page_number }}">Previous</a>
+                                                </li>
+                                            {% else %}
+                                                <li class="page-item disabled">
+                                                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                                                </li>
+                                            {% endif %}
+                                    
+                                            {% if matriculasList.number|add:'-4' > 1 %}
+                                                <li class="page-item">
+                                                    <a class="page-link" href="?page={{ matriculasList.number|add:'-5' }}">&hellip;</a>
+                                                </li>
+                                            {% endif %}
+                                    
+                                            {% for i in matriculasList.paginator.page_range %}
+                                                {% if matriculasList.number == i %}
+                                                <li class="page-item active" aria-current="page">
+                                                    <span class="page-link">
+                                                        {{ i }}
+                                                        <span class="sr-only">(current)</span>
+                                                    </span>
+                                                </li>
+                                                {% elif i > matriculasList.number|add:'-5' and i < matriculasList.number|add:'5' %}
+                                                <li class="page-item">
+                                                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                                                </li>
+                                                {% endif %}
+                                            {% endfor %}
+                                    
+                                            {% if matriculasList.paginator.num_pages > matriculasList.number|add:'4' %}
+                                                <li class="page-item">
+                                                   <a class="page-link" href="?page={{ matriculasList.number|add:'5' }}">&hellip;</a>
+                                                </li>
+                                            {% endif %}
+                                    
+                                            {% if matriculasList.has_next %}
+                                                <li class="page-item">
+                                                    <a class="page-link" href="?page={{ matriculasList.next_page_number }}">Next</a>
+                                                </li>
+                                                <li class="page-item">
+                                                    <a class="page-link" href="?page={{ matriculasList.paginator.num_pages }}">Last &raquo;</a>
+                                                </li>
+                
+                                            {% else %}
+                                                <li class="page-item disabled">
+                                                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Next</a>
+                                                </li>
+                                            {% endif %}
+                                            </ul>
+                                        </nav>
+                
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+					
+  
+      		</div>
+		</div>
+	</div>
+    <div class="modal fade" id="addNewModales" tabindex="-1" role="dialog">
+		<div class="modal-dialog  modal-dialog-centered" role="document" id="addNewModalContentes">
+	 
+		</div>
+	 </div>
+{% endblock content %}
+	
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<script>
+    
+    let editmode = false
+	let query=''
+	const chooseModal = async (id) => {
+		
+		await opentransfer(id)
+		let url
+       
+       // url = "{% url 'RenderListasnodos'%}"
+        
+		//await renderLista(url)
+		 
+	 } 
+	const opentransfer = (id) => {
+		editmode = true
+        idSeleted=id
+        
+		return fetch("{% url 'ModaleditNotifi'%}", {
+		   ...fetchObject,
+		   body: JSON.stringify({
+			method:"Show",
+            ids:id,
+            
+			
+		 })
+			   
+		})
+		   .then(async (res) => {
+			  document.getElementById("addNewModalContentes").innerHTML = await res.text()
+              let tipo=document.querySelector('input[name="checkDurationE"]:checked').value
+              document.getElementById("renderizar").classList.add("is-loading")
+              fetch("{% url 'ModaleditNotifi'%}", {
+                ...fetchObject,
+                body: JSON.stringify({
+                 method: tipo,
+                 id :idSeleted 
+                 
+                })
+             })
+             .then(async(res)=>{
+                result = await res.text()
+                document.getElementById("renderizar").classList.remove("is-loading")
+                document.getElementById("renderizar").innerHTML = result
+               
+                
+                 
+               
+             })
+             if (tipo == "3"){
+              renderLista("{% url 'RenderComborecurso'%}") 
+              }
+            })
+		   .then(() => {
+			  $("#addNewModales").modal("show")
+			  const formPrograma = document.getElementById("formActividad")
+			  formPrograma.addEventListener("submit", (e) => {
+				e.preventDefault()
+				if($("#formActividad").valid()){
+				   setLoading()
+				   clickSave(formPrograma, "{% url 'ModaleditNotifi' %}")
+					  .then(() => {
+						 $("#addNewModales").modal("hide")
+						 stopLoading()
+						 location.reload()
+					  })
+	
+				}
+			 })   
+			 
+			 
+			
+			 
+		   })
+          
+	 } 
+     const updateModel = (url, method, data, id, tipo) => {
+		return fetch(url, {
+		   ...fetchObject,
+		   body: JSON.stringify({
+			  method,
+			  data,
+			  id 
+              
+			  
+		   })
+		})
+	 }
+	 const clickSave = (formElement, url) => {
+		const formData = new FormData(formElement);
+		const data = {}
+
+		for (var [key, value] of formData.entries()) {
+		   data[key] = value
+		}
+		if (editmode) {
+		   return updateModel(url, "Update", data, idSeleted)
+			  .then(async (res) => {
+				 const text = JSON.parse(await res.text())
+				 if (text.message == "error") makeMessage(4, "{% translate 'Error' %}", "{% translate 'Ha ocurrido un error y no se pudo procesar su solicitud' %}", 'fa fa-exclamation-triangle')
+				 else  makeMessage(1, "{% translate 'Muy Bien!' %}", "{% translate 'Registro guardado' %}", "fa fa-check")
+
+			  })
+		}
+		else {
+		   return updateModel(url, "Create", data, idSeleted)
+			  .then(async (res) => {
+				 const text = JSON.parse(await res.text())
+				 if (text.message == "error") makeMessage(4, "{% translate 'Error' %}", "{% translate 'Ha ocurrido un error y no se pudo procesar su solicitud' %}", 'fa fa-exclamation-triangle')
+				 else  makeMessage(1, "{% translate 'Muy Bien!' %}", "{% translate 'Registro guardado' %}", "fa fa-check")
+
+			  })
+		}
+	   
+	 } 
+     const renderContent = (id)=>{
+		document.querySelector("renderizar").classList.add("is-loading")
+		fetch("{% url 'ModaleditNotifi'%}", {
+		   ...fetchObject,
+		   body: JSON.stringify({
+            method:"renderizar",
+			id  
+		   })
+		})
+		.then(async(res)=>{
+		   result = await res.text()
+		   document.querySelector("renderizar").classList.remove("is-loading")
+		   document.querySelector("renderizar").innerHTML = result
+		  
+		   
+			
+		  
+		})
+	 }
+
+     const renderLista = (url,id)=>{
+	
+		return fetch(url, {
+			...fetchObject,
+			 body: JSON.stringify({
+				method: "Show",
+				pk:id,
+			 })
+		  })
+			 .then(async (res) => {
+				document.getElementById("sectionDetailed").innerHTML = await res.text()
+			
+			})
+			 
+	 }
+	 const renderEspecifico = (url)=>{
+	
+		return fetch(url, {
+			...fetchObject,
+			 body: JSON.stringify({
+				method: "Showrol"
+				
+			 })
+		  })
+			 .then(async (res) => {
+				document.getElementById("sectionDetailed").innerHTML = await res.text()
+			
+			})
+			 
+	 }
+	 const renderListavarias = (id)=>{
+	
+		fetch("{% url 'RenderComborecurso'%}", {
+		   ...fetchObject,
+			body: JSON.stringify({
+			   method: "Hijos",
+			   pk:id,
+			   
+			})
+		 })
+			.then(async (res) => {
+			   document.getElementById("sectionDetailed").innerHTML = await res.text()
+			   const combogroup = document.getElementById("categoryProgram");
+			   combogroup.disabled= false;
+			   const toggle = document.getElementById("chec_destino1")	
+			   toggle.checked=true;
+			})
+			
+	}
+function cambiar_comb() {
+	   
+	   const varia= document.getElementById("categoryProgram").value;
+	   renderListavarias(varia)
+	   renderli(varia,"grupo")
+   
+   }	 
+function combotipo(id){
+	const varia= document.getElementById("Tipo_Notificacion").value;
+    if(varia == "2"){
+      let especifico=  document.getElementById("checkDurationE")
+      especifico.disabled=true 
+      let nodos=  document.getElementById("checkDurationET")
+      nodos.disabled=true
+      let general=  document.getElementById("checkDurationES")
+      general.checked=true
+      general.disabled=false
+      document.getElementById("renderizar").classList.add("is-loading")
+      fetch("{% url 'ModaleditNotifi'%}", {
+            ...fetchObject,
+            body: JSON.stringify({
+            method: general.value,
+            id 
+                 
+            })
+      })
+       .then(async(res)=>{
+       result = await res.text()
+       document.getElementById("renderizar").classList.remove("is-loading")
+       document.getElementById("renderizar").innerHTML = result
+    })
+    }
+	if(varia == "3"){
+        let especifico=  document.getElementById("checkDurationE")
+        especifico.disabled=true 
+        let nodos=  document.getElementById("checkDurationET")
+        nodos.checked=true
+        nodos.disabled=false
+        let general=  document.getElementById("checkDurationES") 
+        general.disabled=true
+       
+        document.getElementById("renderizar").classList.add("is-loading")
+        fetch("{% url 'ModaleditNotifi'%}", {
+              ...fetchObject,
+              body: JSON.stringify({
+              method: nodos.value,
+              id 
+                   
+              })
+        })
+         .then(async(res)=>{
+         result = await res.text()
+         document.getElementById("renderizar").classList.remove("is-loading")
+         document.getElementById("renderizar").innerHTML = result
+      })
+       if (nodos.value == "3"){
+        
+        renderLista("{% url 'RenderComborecurso'%}") 
+        }  
+      }
+      if(varia == "1"){
+        let especifico=  document.getElementById("checkDurationE")
+        especifico.disabled=false 
+        especifico.checked=true
+        let nodos=  document.getElementById("checkDurationET")
+        nodos.disabled=true
+        let general=  document.getElementById("checkDurationES")
+        general.disabled=true
+        document.getElementById("renderizar").classList.add("is-loading")
+        fetch("{% url 'ModaleditNotifi'%}", {
+              ...fetchObject,
+              body: JSON.stringify({
+              method: varia,
+              id 
+                   
+              })
+        })
+         .then(async(res)=>{
+         result = await res.text()
+         document.getElementById("renderizar").classList.remove("is-loading")
+         document.getElementById("renderizar").innerHTML = result
+      })
+      }
+
+  }
+  const openDeleteNotifi = async (id) =>{
+    const elimino = await alerta(3)
+    if(elimino){
+       fetch("{% url 'ModaleditNotifi'%}", {
+          ...fetchObject,
+          body: JSON.stringify({
+             method: "Delete",
+             id
+          })
+       })
+       .then(async (res) => {
+          const text = JSON.parse(await res.text())
+          if (text.message == "error")  makeMessage(4, "{% translate 'Notificacion' %}", "{% translate 'un error ha occurrido y no se pudo procesar su solicitud' %}", 'fa fa-exclamation-triangle')
+ 
+          else makeMessage(1, "{% translate 'Notificacion' %}", "{% translate 'Archivo eliminado satisfactoriamente' %}", 'fas fa-trash-alt')
+       })
+       .then(()=>{
+          location.reload()
+       })
+    }
+ }	       
+</script>
+{% endblock javascripts %}

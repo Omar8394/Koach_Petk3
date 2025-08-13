@@ -1,0 +1,65 @@
+
+    <div class="form-row">
+        <div class="form-group ">
+            <label id="modalidad" for="urlProgra" class="col-form-label" >Tipo de Notificacion</label>
+            <select class="form-control" name="Tipo_Notificacion" id="Tipo_Notificacion" onchange="combotipo()"
+            > 
+               <option value="null" selected>Seleccione una opcion</option>
+               <option value="1"  >Especifico</option> 
+               <option value="2"  >General</option>
+               <option value="3"  >Nodo</option>
+            </select> 
+        </div>
+        <div class="form-group ">
+            <label id="modalidad" for="urlProgra" class="col-form-label" >Nivel de Advertencia</label>
+            <select class="form-control" name="Flag_mensaje" id="Flag_mensaje" 
+            > 
+               <option value="null" selected>Seleccione una opcion</option>
+               <option value="1"  >Critico</option> 
+               <option value="2"  >Advertencia</option>
+               <option value="3"  >Normal</option>
+            </select> 
+        </div>
+        
+        <div class="form-group ">
+            <label id="modalidad" for="urlProgra" class="col-form-label" >Modalidad Notificacion</label>
+            <select class="form-control" name="Modalidad_Notificacion" id="Modalidad_Notificacion" 
+            > 
+               <option value="null" >Seleccione una opcion</option>
+              {% for item in data2 %}
+               <option value={{item.pk}} >{{item.desc_elemento}}</option>
+              {% endfor %}
+            </select> 
+        </div>
+        
+        <div class="form-group ">
+        {% if rol == "Admin" %}
+         <a id="savepost" href="{% url 'shownotify' %}" class="btn btn-primary">Ver Notificaciones<i class="fas fa-arrow-right"></i></a>
+        {% endif %}
+        </div>
+        <div class="input-group mt-3 ml-3" style="width: 60% !important; margin-top: 0rem !important; margin-left: 0rem !important;"  id="sectionDetailed">
+    
+               
+        </div>
+        
+        <div class="form-group ">
+         <div class="custom-control custom-checkbox ml-2">
+            <input type="checkbox" class="custom-control-input" name="checkDurationC" id="checkDurationC">
+            <label class="custom-control-label" for="checkDurationC">Requiere respuesta</label>
+         </div>
+         <div class="custom-control custom-checkbox ml-2">
+            <input type="checkbox" class="custom-control-input" name="checkDurationD" id="checkDurationD" >
+            <label class="custom-control-label" for="checkDurationD">Marca Eliminar</label>
+         </div>
+        </div>
+        
+        <input  type="text" id="txtSearch2" name="txtSearch2" class="form-control" placeholder="Titulo Notificacion">
+        <input  type="text" id="txtSearch3" name="txtSearch3" class="form-control" placeholder="Url Anexo">
+        <textarea class="form-control" name="message" id="text_mensaje" rows="5" placeholder="Descripcion Notificacion" ></textarea>
+        
+        
+        
+        
+      </div>
+      
+    

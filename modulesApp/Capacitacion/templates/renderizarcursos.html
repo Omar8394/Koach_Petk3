@@ -1,0 +1,89 @@
+
+<h3 >Modulo: {{titulo}}</h3>
+<div class="section-header">
+    <h3 >Nuevo Componente</h3>
+    <div onclick="openAddcursos('{{pk}}')" class="btn btn-icon btn-success btn-round add-btn btn-card-lg">
+       <i class="fas fa-plus"></i>
+    </div>
+ </div>
+ {% if title %} 
+ <h3 class="display-4">Aun no ha agregado componentes a este modulo</h3>
+ {% endif %}
+ <ul class="card-list" id="resultado">
+ {% for item in data %}
+ 
+    <li class="card-list-item">
+       <div class="card-list-item-inner">
+          <div class="card-list-item-subtitle">{{item.fk_componetesformacion}}</div>
+         
+          <div class="card-list-item-actions">
+          <div class="btn-group" role="group">           
+          <button type="button" class="btn btn-icon btn-sm btn-info ml-1" data-toggle="tooltip" data-placement="top" title="Edit"
+          onclick="openEditcursos('{{item.fk_componetesformacion.pk}}','{{item.fk_estructuraprogramas_id}}','{{page}}')">
+          <i class="fas fa-edit"></i>
+          </button>
+         
+          <button type="button" class="btn btn-icon btn-sm btn-danger ml-1" data-toggle="tooltip" data-placement="top"
+          title="Delete" onclick="openDeletecursos('{{item.fk_componetesformacion.pk}}','{{item.fk_estructuraprogramas_id}}','{{page}}')">
+          <i class="fas fa-trash-alt"></i>
+          </button>
+          <a class="btn btn-icon btn-sm btn-info ml-1" data-toggle="tooltip" data-placement="top" title="Edit"
+          href="{% url 'createactividades' velemento=item.fk_componetesformacion.codigo_componente url=item.fk_estructuraprogramas.url idActividad=item.fk_componetesformacion.pk %}">
+          <i class="fas fa-plus"></i>
+           </a>
+          </div>
+         </div>
+       </div>
+    </li>
+ 
+ {% endfor%}
+</ul>
+ <div class="card-footer">
+   <nav class="col-6 m-2" aria-label="Page navigation example">
+       <ul class="pagination justify-content-end">
+          {% if data.has_previous %}
+          <li class="page-item">
+             <a class="page-link" onclick="goToTables(1,'{{padre}}')" href="#">First</a>
+             
+          </li>
+          <li class="page-item">
+             
+             
+             <a class="page-link" href="#" onclick="goToTables('{{ data.previous_page_number }}','{{padre}}')"><i class="fas fa-arrow-left"></i></a>
+          </li>
+          {% endif %}
+          
+          {% if data.number|add:'-4' > 1 %}
+          <li class="page-item"><a class="page-link" onclick="goToTables(`{{ data.number|add:'-5' }}`,'{{padre}}')" href="#">&hellip;</a></li>
+          {% endif %}
+          
+          {% for i in data.paginator.page_range %}
+          {% if data.number == i %}
+          <li class="page-item active" aria-current="page">
+             <span class="page-link">
+                {{ i }}
+                <span class="sr-only">(current)</span>
+             </span>
+          </li>
+          {% elif i > data.number|add:'-5' and i < data.number|add:'5' %} <li class="page-item"><a
+             class="page-link" onclick="goToTables('{{i}}','{{padre}}')" href="#">{{ i }}</a></li>
+             {% endif %}
+             {% endfor %}
+             
+             {% if data.paginator.num_pages > data.number|add:'4' %}
+             <li class="page-item"><a class="page-link" onclick="goToTables(`{{ data.number|add:'5' }}`,'{{padre}}')" href="#">&hellip;</a></li>
+             {% endif %}
+    
+             {% if data.has_next %}
+             <li class="page-item">
+                <a class="page-link" onclick="goToTables('{{ data.next_page_number }}','{{padre}}')" href="#"><i class="fas fa-arrow-right"></i></a>
+             </li>
+             <li class="page-item">
+                <a class="page-link" onclick="goToTables('{{ data.paginator.num_pages }}','{{padre}}')" href="#">Last</a>
+             </li>
+             
+             {% endif %}
+          </ul>
+       </nav>
+    
+   </div>

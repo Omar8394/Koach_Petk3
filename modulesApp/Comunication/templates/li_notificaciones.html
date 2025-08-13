@@ -1,0 +1,47 @@
+
+{% for item in datos %}
+{% if item.flag_mensaje == "2" %}
+<a href="{% url 'verNotifications' %}"  class="align-items-center">
+    <div class="notif-icon notif-primary notif-center"> <i class="fa fa-user-plus"></i> </div>
+    <div class="notif-content">
+        <span class="block">
+            {{ item.titulo_notificacion }}
+        </span>
+        <span class="d-flex float-left" > <p style="width: 250px; margin: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"> {{ item.descripcion_texto }} </p> </span>
+        <span class="time float-right mt-1">{{ item.fecha_notificacion }}</span>
+    </div>
+    
+</a>
+{% endif %}
+{% endfor %}
+
+{% for item in datos %}
+{% if item.flag_mensaje == "3" %}
+<a href="{% url 'verNotifications' %}"  class="align-items-center">
+    <div class="notif-icon notif-warning"> <i class="fas fa-exclamation-triangle"></i> </div>
+    <div class="notif-content">
+        <span class="block">
+            {{ item.titulo_notificacion }}
+        </span>
+        <span class="d-flex float-left" > <p style="width: 250px; margin: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"> {{ item.descripcion_texto }} </p> </span>
+        <span class="time float-right mt-1">{{ item.fecha_notificacion }}</span>
+    </div>
+</a>
+{% endif %}
+{% endfor %}
+
+{% for item in datos %}
+{% if item.flag_mensaje == "1" %}
+<a href="{% url 'verNotifications' %}"  class="align-items-center">
+    <div class="notif-icon notif-success"> <i class="fas fa-check-double"></i> </div>
+    <div class="notif-content">
+        <span class="block">
+            {{ item.titulo_notificacion }}
+        </span>
+        <span class="d-flex float-left" > <p style="width: 250px; margin: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"> {{ item.descripcion_texto }} </p> </span>
+        <span class="time float-right mt-1">{{ item.fecha_notificacion }}</span>
+    </div>
+</a>
+{% endif %}
+{% endfor %}
+

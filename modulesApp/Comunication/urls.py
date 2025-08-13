@@ -1,0 +1,42 @@
+# -*- encoding: utf-8 -*-
+"""
+Copyright (c) 2019 - present AppSeed.us
+"""
+
+from django.urls import path, re_path
+from modulesApp.Comunication import views
+
+urlpatterns = [
+    
+    # The home page
+    path('Comunication/Boletin/createBoletin/', views.createBoletin, name='createBoletin'),
+     path('homeViews/', views.HomeViews, name='homeviews'),
+    path('addboletin/', views.addboletin, name='addboletin'),
+     
+    path('Comunication/Boletin/acciones_boletin/', views.acciones_boletin, name='acciones_boletin'),
+    path('Comunication/Boletin/edit_boletin/<int:id>', views.edit_boletin, name='edit_boletin'),
+    path('Comunication/Boletin/edit_boletin_save/', views.edit_boletin_save, name='edit_boletin_save'),    
+    path('Comunication/Boletin/showBoletin/', views.showBoletin, name='showBoletin'),
+    path('Comunication/Boletin/test/', views.emailTest, name='emailtest'),
+    path('Comunication/Post_envio/Registro_enviopost/', views.Registro_enviopost, name='Registro_enviopost'),
+    path('Comunication/Post_envio/modalAddenvios/', views.modalAddenvios, name='modalAddenvios'),
+    path('Comunication/Post_envio/RenderPost/', views.RenderPost, name='RenderPost'),
+    path('Comunication/Post_envio/programar_post/', views.programar_post, name='programar_post'),
+    path('Comunication/Post_envio/renderTipocombo/', views.renderTipocombo, name='renderTipocombo'),
+    path('Comunication/Notificaciones/notifications', views.notifications, name='verNotifications'),
+    path('Comunication/Notificaciones/li_notificaciones', views.notificacionesindex, name='notificacionesindex'),
+    path('Comunication/Notificaciones/contenidoNotify', views.contentnotify, name='contentnotify'),
+    path('Comunication/Notificaciones/notifyvisto', views.visto_notificacion, name='visto_notificacion'), 
+    path('Comunication/Notificaciones/createnotify', views.createnotify, name='createnotify'),
+    path('Comunication/notificaciones/destinatarios', views.destinatarios, name='destinatarios'),
+    path('Comunication/notificaciones/mostrarmensaje', views.mostrarmensaje, name='mostrarmensaje'),
+    path('Comunication/notificaciones/RenderNotificaciones', views.RenderNotificaciones, name='RenderNotificaciones'),
+    path('Comunication/notificaciones/RenderComborecurso', views.RenderComborecurso, name='RenderComborecurso'),
+    path('Comunication/notificaciones/shownotify', views.shownotify, name='shownotify'),
+    path('Comunication/notificaciones/ModaleditNotifi', views.ModaleditNotifi, name='ModaleditNotifi'),
+    path('Comunication/Reportes/Gestion', views.Gestion_Reportes, name='Gestion_Reportes'),
+    path('Comunication/Reportes/modaltopicoreport', views.modaltopicoreport, name='modaltopicoreport'),
+    path('Comunication/Reportes/validarNombrereporte', views.validarNombrereporte, name='validarNombrereporte'),
+    path('Comunication/Reportes/guardarreporte', views.guardarreporte, name='guardarreporte'),
+    path('Comunication/Reportes/render_reports', views.render_reports, name='render_report'),
+]   

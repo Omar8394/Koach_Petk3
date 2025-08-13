@@ -1,0 +1,440 @@
+
+{% extends "layouts/base.html" %}
+{% load filters%}
+{% block title %}{% endblock %} 
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}{% endblock stylesheets %}
+
+{% block content %}
+
+	<div class="content">
+		<div class="page-inner">
+			<div class="page-header">
+				<h4 class="page-title">Starter page</h4>
+				<ul class="breadcrumbs">
+					<li class="nav-home">
+						<a href="{% url 'Dashboard' %}">
+							<i class="flaticon-home"></i>
+						</a>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<span>Module name</span>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<a href="#">Page 1</a>
+					</li>
+				</ul>
+			</div>
+			<div class="page-category">
+        <style>
+          header{
+              text-align: center;
+              background: #0000FF;
+              color:#fff;
+              padding:10px;
+          
+            } 
+            section{
+              border: 2px solid #5624d0;
+              border-radius: 7px;
+              padding: 10px;
+              margin :10px 0;
+          
+          
+           }  
+      </style>
+<form action="">      
+  <header>
+          <h1>{{test.titulo_evaluacion}}</h1>
+          <p>{{test.fk_componenteActividad.descripcion}}</p>										
+<p>Calificacion Aprobar: {{test.calificacion_aprobar}}</p>
+      </header> 
+      {% for item in bloques %}	
+      <section id="p0">
+        <div class="form-group col-md-12 d-flex flex-row  justify-content-end"> 
+
+          &nbsp;
+          &nbsp;
+          &nbsp;
+          <button type="button"  class="btn-radius btn-azul" onclick="openinstru({{item.id_evaluacionesBloques}})" style="display:block;text-align:center;text-decoration:none;color:whitesmoke;">
+             Instrucciones <i class="fas fa-edit ml-1"></i>
+          </button>
+        
+      </div>
+      <div class="form-row text-center" >  
+      
+      {% for preguntas in item.id_evaluacionesBloques|preguntas %}
+       
+        <div class="form-group col-md-12">
+          <label for="questionText">{{preguntas.texto_pregunta}}</label>
+   
+        </div> 
+       {% if preguntas.fk_tipoPregunta.desc_elemento == 'VoF' %}
+     
+      <div class="form-row col-md-12 text-center">
+        <div class="form-group col-md-12">
+            <table class="table table-sm table-bordered table-striped table-hover table-responsive">
+                <thead>
+                  <tr>
+                    <th >
+                      #
+                    </th>
+                    <th class="col-md-12">
+                        Opciones
+                    </th>                     
+                    <th>
+                        
+                       Verdadero
+                    </th>
+                    <th>
+                         Falso
+
+                   </th>
+                </tr>
+                </thead>
+                <tbody  id="tableMultiple" name='tableMultiple'>
+                  {% for opciones in preguntas.id_capacitacionEvaluacionesPreguntas|preguntasopciones %}
+              <tr>
+
+                 <td>{{forloop.counter}}.</td>
+                            <td>{{opciones.texto_opcion}}</td>
+
+                            <td>  <input type='radio' name='tf{{opciones.id_capacitacionEvaluacionesPreguntasOpciones}}' value='1'>   </td>
+                            <td>  <input type='radio' name='tf{{opciones.id_capacitacionEvaluacionesPreguntasOpciones}}' value='0'>   </td>
+
+              </tr>
+              {% endfor %}
+
+                   
+                </tbody>
+            </table>
+          </div>
+        </div>
+        {% elif preguntas.fk_tipoPregunta.desc_elemento == 'Simple'%}
+        <div class="form-row col-md-12 text-center">
+          <div class="form-group col-md-12">
+              <table class="table table-sm table-bordered table-striped table-hover table-responsive">
+                  <thead>
+                      <tr>
+                          <th >
+                            #
+                          </th>
+                          <th class="col-md-12">
+                              Opciones
+                          </th>                     
+                          <th>
+                              
+
+                          </th>
+                      </tr>
+                  </thead>
+                  <tbody  id="tableMultiple" name='tableMultiple'>
+                    {% for opciones in preguntas.id_capacitacionEvaluacionesPreguntas|preguntasopciones %}
+                <tr>
+
+                   <td>{{forloop.counter}}.</td>
+                              <td>{{opciones.texto_opcion}}</td>
+
+                              <td><input type='radio' name='Simple{{preguntas.id_capacitacionEvaluacionesPreguntas}}' id='Simple{{opciones.id_capacitacionEvaluacionesPreguntasOpciones}}' value='{{opciones.id_capacitacionEvaluacionesPreguntasOpciones}}' ></td>
+                </tr>
+                {% endfor %}
+
+                     
+                  </tbody>
+              </table>
+          </div>
+       </div>
+       {% elif preguntas.fk_tipoPregunta.desc_elemento == 'Multiple'%}
+       <div class="form-row col-md-12 text-center">
+        <div class="form-group col-md-12">
+            <table class="table table-sm table-bordered table-striped table-hover table-responsive">
+                <thead>
+                    <tr>
+                        <th >
+                          #
+                        </th>
+                        <th>
+                            Opciones
+                        </th>                     
+                        <th>
+                            
+
+                        </th>
+                    </tr>
+                </thead>
+                <tbody  id="tableMultiple" name='tableMultiple'>
+              {% for opciones in preguntas.id_capacitacionEvaluacionesPreguntas|preguntasopciones %}
+              <tr>
+
+                 <td>{{forloop.counter}}.</td>
+                            <td>{{opciones.texto_opcion}}</td>
+
+                            <td>  <input type='checkbox' name='Multiple{{opciones.id_capacitacionEvaluacionesPreguntasOpciones}}' id='Multiple{{opciones.id_capacitacionEvaluacionesPreguntasOpciones}}' value='{{opciones.id_capacitacionEvaluacionesPreguntasOpciones}}' >   </td>
+              </tr>
+              {% endfor %}
+
+                   
+                </tbody>
+            </table>
+        </div>
+     </div>  
+
+        {% endif %}
+        {% endfor %}
+        
+       </div>
+       
+      </section >  
+      {% endfor %}
+      <div class="card-footer d-flex justify-content-end">
+        <button type="button" onclick="history.back()" class="btn-radius btn-azul" >Regresar <i class="fas fa-undo mr-2"></i></button> 
+        <pre>     </pre>
+        <button type="button" onclick="clickSave()" class="btn-radius btn-azul">Guardar <i class="fas fa-save ml-2"></i></button>
+     
+      </div> 
+    </form>	
+  
+      		</div>
+		</div>
+	</div>
+  <div class="modal fade" id="addNewModal" tabindex="-1" role="dialog">
+		<div class="modal-dialog modal-lg modal-dialog-centered" role="document" id="addNewModalContent">
+	 
+		</div>
+	 </div>
+{% endblock content %}
+	
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<script>
+  let preguntas=[];
+	let respuestas=[];
+ 
+  let hayVacias=false;
+  let examenid={{examen_id}}
+  let activ= {{test.pk}}
+   // let boton = document.getElementById("enviar")
+   var count=0;	
+    {% for item in bloques %}
+    
+	 {% for  preguntas in item.id_evaluacionesBloques|preguntas  %}
+  
+   datosPregunta={
+      
+        
+      id:'{{preguntas.id_capacitacionEvaluacionesPreguntas }}',
+      tipo:'{{preguntas.fk_tipoPregunta.desc_elemento}}',
+      opciones:[]
+     
+
+
+
+}
+preguntas.push(datosPregunta)
+{% for opciones in preguntas.id_capacitacionEvaluacionesPreguntas|preguntasopciones %}
+datosOpciones={
+
+     
+      oppk: '{{ opciones.id_capacitacionEvaluacionesPreguntasOpciones }}',
+      ids:'{{opciones.fk_capacitacionEvaluacionesPreguntas_id }}',
+      
+
+
+
+}
+
+
+preguntas[ count ].opciones.push(datosOpciones)
+
+{% endfor %}
+count++;                     
+                               			
+	{% endfor %}
+  
+
+
+     
+	{% endfor %}
+    	
+   
+   async function reviewRespuestas(){
+    respuestas.splice(0,respuestas.length)
+    
+    preguntas.forEach(function(item, index, object) {
+
+  
+                       if(item.tipo =="Simple"){
+                          
+                          const select=document.querySelector(`input[name="Simple${item.id}"]:checked`);
+                          console.log(select) 
+                          if( select!=null ){
+                              var	datos={
+                                      
+                                      opcionID:select.value,
+                                      isCorrect:false,
+                                      idPregunta:item.id,
+                                      tipoPregunta:item.tipo
+                                     
+  
+  
+                                  
+  
+                                  }
+                           respuestas.push(datos);
+  
+                          }else{
+  
+                              hayVacias=true;
+                          }
+                       
+                        } 
+                     
+                        if(item.tipo=="Multiple"){
+                          console.log(item.opciones)
+                        item.opciones.forEach(function(opciones, index, object) {
+                            
+                            //const element=document.getElementById(`Multiple${opciones.oppk}`)
+                            const elemento=document.querySelector(`input[name="Multiple${opciones.oppk}"]:checked`)
+                            console.log(elemento)
+                            if(elemento!=null ){
+                            var	datos={
+                              opcionID:elemento.value,
+                              isCorrect:false,
+                              idPregunta:opciones.ids,                           
+                              tipoPregunta:item.tipo
+                             
+                              
+            
+            
+                            
+            
+                            }
+                                     respuestas.push(datos);
+            
+            
+                            }
+            
+                    
+                              });
+            
+            
+                      } 
+                   if(item.tipo=="VoF"){
+                      
+                   item.opciones.forEach(function(opciones, index, object) {
+                        
+                        const selecto=document.querySelector(`input[name="tf${opciones.oppk}"]:checked`);
+                        console.log(selecto)
+                       if( selecto!=null){
+                             var	datos={
+                               opcionID:opciones.oppk,
+                               isCorrect:selecto.value==1?true:false,  
+                               idPregunta:opciones.ids,                             
+                               tipoPregunta:item.tipo
+         
+         
+                             
+         
+                               }
+         
+                           respuestas.push(datos);
+         
+                          }else{
+         
+                            hayVacias=true;
+                          }
+         
+                 
+                          });
+         
+         
+                   }  
+                  })
+   
+                  }         
+                                             
+     
+                async function saveTest(form,id){
+
+                    fetch("{% url 'contenidoTest' %}", {
+                                ...fetchObject,
+                                body: JSON.stringify({
+                                   data: form
+                                }),
+                               
+                            })
+                            .then(async (res) => {
+                                stopLoading()
+                                let result = JSON.parse(await res.text())
+                                if (result.message === "Error") {
+                                   alerta(5)
+                                }
+                                alerta(1)
+                                stopLoading()
+                                
+                                window.location.href = `{% url 'viewresult_test' %}?id=${id}`
+                            })
+                            .then(() => {
+                             
+                            })
+                   }
+                   async function clickSave ()  {
+                    await reviewRespuestas();
+                    let guardar=true;
+                    if(hayVacias== true ){
+     
+                     const save = await alertaMensajitos(6,'Hay preguntas sin responder', 'Continue de igual manera?')
+                     if(!save){
+                     guardar=false;
+                     return;
+                     }
+                    }
+     
+                    if(guardar){
+                     setLoading()
+     
+                         form={
+     
+                             method:'Save',
+                             respuestas:respuestas,
+                             idact: activ,
+                             examenesid:examenid,
+                             tipo:'{{tipos}}'
+                            
+                         }
+                    
+                         saveTest(form,examenid);
+     
+                    }
+            
+     
+        } 
+        const openinstru = (id) =>{
+
+          fetch("{% url 'getModalinstru'%}", {
+             ...fetchObject,
+             body: JSON.stringify({
+                method:"Show",
+                id
+             })
+          })
+             .then(async (res) => {
+                document.getElementById("addNewModalContent").innerHTML = await res.text()
+             })
+             .then(() => {
+                $("#addNewModal").modal("show")
+                
+               
+               
+             })
+       }                 
+</script>
+{% endblock javascripts %}
+
