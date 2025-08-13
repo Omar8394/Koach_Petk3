@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # KOACH_PETK
 Proyecto PETK: Gestión de recursos humanos
 
@@ -23,3 +24,7 @@ Proyecto PETK: Gestión de recursos humanos
 #### Si no es la primera vez que ejecuta el proyecto(tiene su repositorio sincronizado con el remote de git) es posible que tenga problemas con las migraciones de ser el caso aqui algunos consejos:
 ##### 1.-Hacer un dropdabase eliminar su base de datos y crearla de nuevo.
 ##### 2.-Eliminar todas las migraciones del proyecto para ello existe un archivo llamado remove_migrations.py dentro del directorio raiz del proyecto este debe ejecutarse en modo consola, una vez ejecutado le preguntara si desea borrar las migraciones entonces ingresamos el texto "yes" y damos enter.
+=======
+# Koach_Petk3
+Ultima version
+>>>>>>> 09ef996e7ce83eaa96969de08e4030734de25cf6
