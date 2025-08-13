@@ -1,0 +1,12 @@
+<select class="form-control" name="category_public" id="category_public"   required >
+    <option value= "null"> selecione una opcion</option>
+    
+    {% for item in combadmin %}
+                 
+    <option value={{item.idpublico}}>{{item.nombre}} {{item.apellido}}</option>
+           
+    {% endfor%}
+    
+    
+      
+ </select>

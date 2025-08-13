@@ -17,14 +17,14 @@ register = template.Library()
 
 @register.filter(name='week')
 def week(topico, usuario):
-    
+    print('aqui voy')
     rol=usuario.fk_rol_usuario
     userpu= AppPublico.objects.get(user_id=usuario)
     rango=ConfSettings_Atributo.objects.get(valor_setting='avance_temas')   
     datos=json.loads(rango.rangovalor_setting)
     nodosuser=nodos_gruposIntegrantes.objects.get(fk_public=userpu)   
     _isFree = False
-    if str(rol) == 'Estudiante':
+    if str(rol) == 'Estudiante' or str(rol) == 'Interesado':
       if rango.status_setting == 1:
         
         date =datetime.datetime.now()
@@ -36,7 +36,7 @@ def week(topico, usuario):
         lastTopics = capacitacion_ActividadesTiempoReal.objects.filter(fk_nodo_Grupo_integrantes=nodosuser, fecha_realizado__gte=mydate).values('fk_componenteActividades__fk_componenteformacion').annotate(lecciones=Count('fk_componenteActividades')) 
         
         if lastTopics.exists():
-            
+            print('se vasddddffgg')
             if lastTopics.count() >= int(datos['max']) : 
                print('hui')            
                for topic in lastTopics:      
@@ -63,13 +63,17 @@ def week(topico, usuario):
                  _isFree=False
                 
         else:
+           print('9876543eert') 
+           print(topico)   
            historial=capacitacion_HistoricoActividades.objects.filter(fk_componenteXestructura=topico)
            if historial.exists():
               tema=jsons(historial[0].datos_resumen)
               if topico.fk_componetesformacion_id == int(tema):
+                 print('pasoooooo')    
                  _isFree=True 
              
            else:
+            print('no pasooooo')      
             if weekend(topico.fk_componetesformacion, usuario):
               _isFree=True 
             else:  
@@ -86,7 +90,7 @@ def isNeeded(activity, usuario):
     userpu= AppPublico.objects.get(user_id=usuario)
    
     nodosuser=nodos_gruposIntegrantes.objects.get(fk_public=userpu)
-    if str(rol) == 'Estudiante':
+    if str(rol) == 'Estudiante' or str(rol) == 'Interesado':
         requisitos = capacitacion_componentesPrerequisitos.objects.filter( fk_componenteActividades=activity)
         if requisitos.exists():
             for requisito in requisitos:
@@ -112,13 +116,14 @@ def weekend(topico, usuario):
     end_week = start_week + datetime.timedelta(6)
     mydate = end_week - timedelta(days=6)
     mydate = mydate.replace(hour=00,minute=00,second=00, microsecond=00000)
-    
+    print(date)
     _isFree = False
-    if str(rol) == 'Estudiante':
+    if str(rol) == 'Estudiante' or str(rol) == 'Interesado':
        semanatest=capacitacion_Examenes.objects.filter(fk_nodo_Grupo_integrantes=nodosuser,fecha_final__gte=mydate) 
-       
-       print(datos['max'])
+       print('ponchalo')
+       print(semanatest)
        if semanatest.exists():
+          print('ponchado')
           if semanatest.count() >= int(datos['max']):
             _isFree = False
           else:
@@ -175,27 +180,42 @@ def weekend(topico, usuario):
        print(_isFree)      
     return _isFree   
 @register.filter(name='nextActivity')
-def nextActivity(activity, tems):
-    print(tems)  
+def nextActivity(activity,user):
+    print(user)  
     tem=''
-         
-    componente=capacitacion_ComponentesActividades.objects.get(pk=activity,fk_componenteformacion=tems)
+    
+    print('siuuuu') 
+    userpu= AppPublico.objects.get(user_id=user)
+    print(userpu)
+    nodosuser=nodos_gruposIntegrantes.objects.get(fk_public=userpu)    
+    componente=capacitacion_ComponentesActividades.objects.get(pk=activity)
     print(componente)
     nextPosicion=componente.orden_presentacion + 1
-    nextActivity = capacitacion_ComponentesActividades.objects.filter(fk_componenteformacion=tems, orden_presentacion=nextPosicion)
+    nextActivity = capacitacion_ComponentesActividades.objects.filter(fk_componenteformacion=componente.fk_componenteformacion, orden_presentacion=nextPosicion)
     print(nextActivity)
     if nextActivity.exists():
-        tem=nextActivity[0]
+         
+     
+       tem=nextActivity[0]
            
     else:
-      temass= componentesFormacion.objects.filter(pk=tems.pk)
-      print(temass)
-      if temass.exists():
-         tem_orden=temass[0].orden_presentacion + 1
-         temasA=capacitacion_ComponentesActividades.objects.filter(fk_componenteformacion__orden_presentacion=tem_orden)
-         print(tem_orden)
-         if temasA.exists(): 
-            tem= temasA[0] 
+      print('esoesoesoesoeso')  
+      nextPosiciones=componente.orden_presentacion
+      nextActivitys = capacitacion_ComponentesActividades.objects.filter(fk_componenteformacion=componente.fk_componenteformacion, orden_presentacion=nextPosiciones)             
+      if str(nextActivitys[0].fk_tipocomponente)=="Evaluacion":
+          examen=capacitacion_ActividadEvaluaciones.objects.filter(fk_componenteActividad_id=nextActivitys[0].pk) 
+          if examen.exists():
+             testAp=capacitacion_Examenes.objects.filter(fk_ActividadEvaluaciones_id=examen[0].pk,fk_nodo_Grupo_integrantes=nodosuser,puntuacion_obtenida__gte=examen[0].calificacion_aprobar)   
+             if testAp.exists():
+                temass= componentesFormacion.objects.filter(pk=componente.fk_componenteformacion_id)
+                print(temass)
+                if temass.exists():
+                   tem_orden=temass[0].orden_presentacion + 1
+                   temasA=capacitacion_ComponentesActividades.objects.filter(fk_componenteformacion__orden_presentacion=tem_orden)
+                   print(tem_orden)
+                   if temasA.exists(): 
+                      tem= temasA[0] 
+            
            
       
     print(tem)   
@@ -226,4 +246,7 @@ def jsons(datos):
   else:
       return ""
 
+
+   
+        
   

@@ -28,3 +28,21 @@
         {% endblock footerActionLinks %}      
     </div>
 </form>
+<script>
+    let formPrograma=document.getElementById("ojitomagico")
+    formPrograma.addEventListener("click", () => {
+        
+		formPrograma.innerHTML=`<i class="fas fa-eye-slash mr-1"></i>`
+		let pasword=document.getElementById("password").type="text"
+
+
+     })
+     formPrograma.addEventListener("mouseleave", () => {
+        
+		formPrograma.innerHTML=`<i class="fas fa-eye mr-1"></i>`
+		let pasword=document.getElementById("password").type="password"
+
+
+     })
+     
+</script>

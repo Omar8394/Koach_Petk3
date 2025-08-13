@@ -1,0 +1,502 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{% endblock %} 
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}
+<style>
+	.activar{
+		background-color: rgb(240, 239, 245);
+	}
+
+	.btnenviar{
+		height: 100%;
+        display:flex;
+        flex-direction: column;
+        justify-content: space-between;
+	}
+
+</style>
+
+{% endblock stylesheets %}
+
+{% block content %}
+
+	<div class="content">
+		<div class="page-inner">
+			<div class="page-header">
+				<h4 class="page-title">Starter page</h4>
+				<ul class="breadcrumbs">
+					<li class="nav-home">
+						<a href="index.html">
+							<i class="flaticon-home"></i>
+						</a>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<span>Module name</span>
+					</li>
+					<li class="separator">
+						<i class="flaticon-right-arrow"></i>
+					</li>
+					<li class="nav-item">
+						<a href="#">Page 1</a>
+					</li>
+				</ul>
+			</div>
+			<div class="page-category">	
+				<!-- Dropdown Card Example -->
+                <div class="card shadow mb-4">
+                    <!-- Card Header - Dropdown -->
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between" style="padding-bottom: 0.5rem !important; padding-left: 0.85rem !important;">
+                        
+							<div class="input-group mt-3 ml-3" style="width: 60% !important; margin-top: 0rem !important; margin-left: 0rem !important;">
+								
+								<select id="comboGroup" class="form-control" onchange="let combo='{{ combo }}'; if (combo == 'comboAdmin1') comboAdmin(); if (combo == 'comboProfe1') comboProfe()">
+									<option value="null" >Seleccionar Grupo</option>
+									{% if combo == 'comboAdmin1' %}
+										{% for items in data %}
+									
+										<option value={{items.valor_elemento}} >{{ items.desc_elemento }}</option>
+					
+										{% endfor %}
+
+									{% else %}
+										{% for items in data %}
+									
+										<option value={{items.codigo_afiliacion}} >{{ items.codigo_afiliacion }}</option>
+				
+										{% endfor %}
+									{% endif %}
+								</select>
+								
+								<!-- <div class="input-group-append">
+									
+									<span id="searchBtn" class="btn btn-primary" data-toggle="tooltip" data-placement="top" title="Buscar">
+										<i class="fa fa-search"></i>
+									</span>
+								</div> -->
+							</div>
+						
+                        <div class="dropdown no-arrow">
+                            <a class="" href="#" role="button" id="dropdownMenuLink"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                
+								<i class='fas fa-bars fa-border fa-2x'></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in"
+                                aria-labelledby="dropdownMenuLink" style="transform: translate3d(-178px, 35px, 0px) !important;">
+                                <div class="dropdown-header" style="padding-left: .5rem; padding-right: .5rem;">Opciones:</div>
+                                <a class="dropdown-item" href="#" style="padding-left: .5rem;padding-right: .5rem;"><h5 style="margin-bottom: 0rem;">Seleccionar Todo <button type="button" class="btn btn-default btn-xs" style="border-bottom-width: 0px;border-top-width: 0px;"><i id="fa-toggle" class='fas fa-toggle-off fa-2x'></i></button></h5></a>
+                                
+								
+								<a class="dropdown-item" href="#" style="padding-left: .5rem;padding-right: .5rem;" {%if rol == 'rol_teacher' %} hidden="true" {%endif%}><h5 style="margin-bottom: 0rem;">Marcar Publico <button type="button" class="btn btn-default btn-xs ml-2" style="border-bottom-width: 0px;border-top-width: 0px;"><i class='fas fa-lock fa-2x' id="publico"></i></button></h5>  </a>
+							    
+							
+								<div class="dropdown-divider"></div>
+                                <a class="dropdown-title" href="#" style="padding-left: .5rem;padding-right: .5rem;">Volver</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card Body -->
+                    <div class="card-body" style="padding: 0px; overflow-x: scroll;">
+                        
+                        <div class="section" style="height: 80vh">
+							<div class="row">
+								<div class="s4">	
+									<ul class="nav" style="padding-left: 10px;">
+										<li>
+											<ul class=" notif-box animated fadeIn" id="Selectdw" aria-labelledby="notifDropdown" style="width: 400px; margin-top: 0px !important; background-color: darkgray">
+												<div class="card" style="margin-bottom: 10px;">
+													<li style="list-style: none;">
+														
+														<div class="dropdown-title d-flex flex-row mt-3" style=" background-color: darkgray; color: whitesmoke; margin-top: 0px !important;">  
+															<div class="input-group ">
+																<input id="txtSearch2" type="text" class="form-control" placeholder="Buscar por Nombre">
+																
+															</div>
+														</div>	
+													</li>
+												</div>
+												
+													<li>
+														<div class="notif-scroll scrollbar-outer">
+															<div class="notif-center" id="notifydestinatario" >
+																	
+															</div>
+														</div>
+														
+													</li>
+													
+												
+												<li>
+													<!-- <a class="see-all"  href="" style="color: whitesmoke;" >See all notifications<i class="fa fa-angle-right"></i> </a> -->
+												</li>
+												
+											</ul>
+										</li>
+									</ul>
+																
+												
+								</div>
+								<div class="col s8" style="padding-left: 0px;">
+									<div class="card" style="background-color: darkgrey; margin-bottom: 0px;">
+										<div id="board" class="section grey lighten-3" style="height: 40vh; overflow-y: scroll">
+											
+											
+										</div>
+										<form id="form_guardar" class="form-group" style="padding-bottom: 0px;">
+											
+											<div class="row">
+												<div class="col s11" style="padding-right: 0px; padding-left: 20px;">
+													<textarea class="form-control" name="message" id="text_mensaje" rows="5" placeholder="Message" required=""></textarea>
+												</div>
+												<div class="col-2 s1" >
+													<div class="btnenviar">
+														<h1></h1>
+														<p style="margin-bottom: 0px;"><button id="btnsubmitmodal" class="btn btn-primary ghten-2 waves-effect waves-light" style="padding-right: 1rem;"><i class='fas fa-paper-plane fa-fw fa-1x'></i></button></p>
+													</div>
+												</div>
+											</div>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+                        
+                    </div>
+                </div>
+				
+				<div class="modal fade" id="Modalmensaje" tabindex="-1" role="dialog" aria-hidden="true">
+					<div id="ModalContentMensaje" class="modal-dialog  modal-dialog-centered" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+							   <h5 class="modal-title">Notificaciones</h5>
+							   <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+								  <span aria-hidden="true">&times;</span>
+							   </button>
+							</div>
+							<form id="formSave" class="form">
+						 
+							   	<div class="modal-body">
+						 
+								  <div class="form-row">
+									
+									 <div class="form-group col-12">
+										<label for="descriptionProgram" class="col-form-label mb-0" >Titulo</label>
+										<input type="text" class="form-control" placeholder="Añadir Titulo" name="titulo" id="titulo" required>
+									 </div>
+									
+								  </div>
+						 
+								  	<div class="form-row">
+										<div class="form-group col-12">
+									   		<label for="categoryProgram" class="col-form-label mb-0">Modalidad</label>
+									   		<select class="form-control" name="modalidad" id="modalidad" required>
+												<option value="null" >Seleccionar</option>
+									
+												{% for item in data2 %}
+									
+													<option value={{item.id_tabla}} >{{ item.desc_elemento }}</option>
+					
+												{% endfor %}
+						
+									   		</select>
+										</div>
+									</div>
+									
+									
+										<div class="d-block my-3">
+											<label for="" class="font-weight-bold mr-2" {%if rol == 'rol_teacher' %} hidden="true" {%endif%}>Marcar Eliminar:</label>
+											<div class="custom-control custom-radio" {%if rol == 'rol_teacher' %} hidden="true" {%endif%}>
+												<input id="eliminarsi" name="marcar_eliminar" type="radio" class="custom-control-input" value="1" checked required>
+												<label class="custom-control-label" for="eliminarsi">Si</label>
+											</div>
+											<div class="custom-control custom-radio" {%if rol == 'rol_teacher' %} hidden="true" {%endif%}>
+												<input id="eliminarno" name="marcar_eliminar" type="radio" class="custom-control-input" value="0" required>
+												<label class="custom-control-label" for="eliminarno">No</label>
+											</div>
+											
+										</div>
+							
+									
+
+									<div class="d-block my-3">
+
+										<label for="" class="font-weight-bold mr-2" >Tipo:</label>
+										
+										<div class="btn-group btn-group-toggle" data-toggle="buttons">
+											<label class="btn btn-success">
+												<input type="radio" name="flag_mss" value="1" autocomplete="off" required> <i class="fas fa-check-double"></i>
+											</label>
+											<label class="btn btn-info active">
+												<input type="radio" name="flag_mss" value="2" autocomplete="off" required> <i class="fa fa-user-plus"></i>
+											</label>
+											<label class="btn btn-warning active">
+												<input type="radio" name="flag_mss" value="3" autocomplete="off" required> <i class="fas fa-exclamation-triangle"></i>
+											</label>
+											<label class="btn btn-secondary active">
+												<input type="radio" name="flag_mss" value="4" autocomplete="off" required> <i class='fas fa-flag fa-flip-v fa-1x' style="color: rgb(219, 20, 13);" ></i>
+											</label>
+										</div> 
+										  
+									</div>
+
+
+
+						 
+							   	</div>
+
+								
+							   <div class="modal-footer">
+								  <button type="button" class="btn btn-danger mr-auto" data-dismiss="modal"><i
+										class="fas fa-arrow-left mr-2"></i>Back</button>
+								  <button type="submit" class="btn btn-primary">Save<i class="fas fa-save ml-2"></i></button>
+							   </div>
+						 
+						 
+							</form>
+						 </div>
+					</div>
+				</div>
+  
+      		</div>
+		</div>
+	</div>
+
+{% endblock content %}
+	
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+
+<script>
+
+	let global_id_destino=0
+	let global_id_tipo_mss=0
+	let cont_publico=0
+	let cont_fa_toggle=0
+	let remitente="{{combo}}"
+	let idCheckbox={}
+	let valor=0
+
+	$('#publico').click(function() {
+		
+        $(this).toggleClass('fa-lock').toggleClass('fa-lock-open ');
+        if (cont_publico === 0){ 
+            cont_publico+=1
+			global_id_tipo_mss=1
+        }else{
+
+			cont_publico=0
+			global_id_tipo_mss=0
+        }
+    });
+
+	$('#fa-toggle').click(function() {
+			
+		$(this).toggleClass('fa-toggle-off').toggleClass('fa-toggle-on');
+			if (cont_fa_toggle === 0){ 
+				cont_fa_toggle+=1
+				cont = $('input[type=checkbox]').length;
+
+				$('#chec_destino[type=checkbox]').prop('checked', true)
+				
+				$('#chec_destino:checked').each(function(indice, op) {
+						
+					idCheckbox[indice]=$(op).val();
+				
+				});	
+				
+			}else{
+				$('#chec_destino[type=checkbox]').prop('checked', false)
+				cont_fa_toggle=0
+				idCheckbox={}
+
+			}
+	});
+
+	// codigo para bloquer dropdown-item
+	$('.dropdown-item').on('click', function (e) {
+		e.stopPropagation();
+		console.log(`${e.target.textContent} clicado!`);
+	});
+	
+	
+	function comboAdmin(){
+		valor_elemento= document.querySelector('#comboGroup').value
+		
+		if (valor_elemento != 'null'){
+			global_id_destino=0
+			fetch("{% url 'destinatarios' %}",{
+				...fetchObject,
+            	body: JSON.stringify({
+					remitente,
+             		valor_elemento
+
+		  
+				}) 
+			}).then( async (res)=>{
+			
+				resultado= await res.text()
+				document.getElementById('board').innerHTML = " "
+				document.getElementById('notifydestinatario').innerHTML = resultado
+				if (document.querySelector('#fa-toggle').className == "fas fa-2x fa-toggle-on"){
+					$('#fa-toggle').toggleClass('fa-toggle-off').toggleClass('fa-toggle-on');
+					cont_fa_toggle=0
+				}
+				if (document.querySelector('#publico').className == "fas fa-2x fa-lock-open"){
+					$('#publico').toggleClass('fa-lock').toggleClass('fa-lock-open ');
+					cont_fa_toggle=0
+					global_id_tipo_mss=0
+				}
+				
+			})
+		}
+		
+		
+	}
+
+	function comboProfe(){
+		
+		valor_elemento= document.querySelector('#comboGroup').value
+		
+		if (valor_elemento != 'null'){
+			global_id_destino=0
+			fetch("{% url 'destinatarios' %}",{
+				...fetchObject,
+            	body: JSON.stringify({
+					remitente,
+             		valor_elemento
+
+		  
+				}) 
+			}).then( async (res)=>{
+			
+				resultado= await res.text()
+				document.getElementById('board').innerHTML = " "
+				document.getElementById('notifydestinatario').innerHTML = resultado
+
+				if (document.querySelector('#fa-toggle').className == "fas fa-2x fa-toggle-on"){
+					$('#fa-toggle').toggleClass('fa-toggle-off').toggleClass('fa-toggle-on');
+				}
+				
+			})
+		}
+		
+	}
+
+	function mostrarmensaje(id_destino){
+		
+		let activarClase= document.querySelector('.activar')
+		activarClase.classList.remove("activar")
+
+		document.querySelector("#ahrfactive"+id_destino).classList.add("activar")
+
+		let id= id_destino
+		global_id_destino=id_destino
+		fetch("{% url 'mostrarmensaje' %}",{
+			...fetchObject,
+            body: JSON.stringify({
+				metodo:"mostrar",
+             	id,
+				text_mensaje:"",
+				data:"",
+				global_id_tipo_mss,
+				idCheckbox
+		  
+			}) 
+		}).then( async (res)=>{
+			
+			resultado= await res.text()
+			document.getElementById('board').innerHTML = resultado
+			
+		})
+			
+	}
+
+	function clickGuardar(formElement, dataID, dataText){
+		id=dataID
+		text_mensaje=dataText
+		
+		
+		const dataForm = new FormData(formElement);
+      	const data = {}
+      	for (var [key, value] of dataForm.entries()) {
+         	data[key] = value
+      	}
+		  fetch("{% url 'mostrarmensaje' %}",{
+			...fetchObject,
+            body: JSON.stringify({
+				metodo:"guardar",
+             	id,
+				text_mensaje,
+				data,
+				global_id_tipo_mss,
+				idCheckbox
+		  
+			}) 
+		}).then( async (res)=>{
+		
+			const text = JSON.parse(await res.text())
+            if (text.message == "error") alerta(5)
+            else $("#Modalmensaje").modal("hide")
+			mostrarmensaje(id)
+			
+		}).then( ()=>{
+			idCheckbox={}
+			if (document.querySelector('#fa-toggle').className == "fas fa-2x fa-toggle-on"){
+				$('#fa-toggle').toggleClass('fa-toggle-off').toggleClass('fa-toggle-on');
+				cont_fa_toggle=0
+			}
+			
+			if (document.querySelector('#publico').className == "fas fa-2x fa-lock-open"){
+				$('#publico').toggleClass('fa-lock').toggleClass('fa-lock-open ');
+				cont_fa_toggle=0
+				global_id_tipo_mss=0
+			}
+			document.querySelector("#text_mensaje").value=""
+			
+		})
+
+
+	}
+
+	const formguardar = document.getElementById("form_guardar")
+    formguardar.addEventListener("submit", (e) => {
+        e.preventDefault()
+		
+		if (global_id_destino != 0 || Object.keys(idCheckbox).length != 0 || global_id_tipo_mss !=0 ){
+			text_mensaje=document.querySelector("#text_mensaje").value
+			
+
+			$("#Modalmensaje").modal("show")
+		}else{
+			alerta(16)
+		}
+		 	    
+    })
+
+	const formSave = document.getElementById("formSave")
+    formSave.addEventListener("submit", (e) => {
+        e.preventDefault()
+        clickGuardar(formSave, global_id_destino, text_mensaje)
+            
+    })
+	const toggle = () => {
+	
+		const toggle = document.getElementById("checkDurationC")	
+		
+		
+		if (toggle.checked){
+			
+		
+		}
+		else{
+			
+		}
+	}  
+</script>
+
+{% endblock javascripts %}

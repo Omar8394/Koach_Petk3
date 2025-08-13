@@ -1,7 +1,7 @@
 from ..App.models import ConfTablasConfiguracion,AppPublico
 from ..Capacitacion.models import Estructuraprograma, capacitacion_ActSesiones_programar, capacitacion_Actividad_Sesiones, capacitacion_Actividad_leccion, capacitacion_Actividad_tareas, capacitacion_ComponentesActividades, capacitacion_EvaluacionesPreguntas, capacitacion_EvaluacionesPreguntasOpciones, capacitacion_LeccionPaginas, capacitacion_Recursos,capacitacion_componentesXestructura,componentesFormacion,capacitacion_Tag,capacitacion_TagRecurso,capacitacion_componentesPrerequisitos,EscalasEvaluaciones,capacitacion_ActividadEvaluaciones,capacitacion_EvaluacionesBloques,capacitacion_ActividadesTiempoReal,capacitacion_Examenes,capacitacion_ExamenesResultado,capacitacion_NotificacionesMensajesXactividad,capacitacion_HistoricoActividades
 from ..Organizational_network.models import nodos_grupos,nodos_gruposIntegrantes,nodos_PlanFormacion
-from ..Comunication.models import Comunication_MsjPredeterminado,Boletin_Info 
+from ..Comunication.models import Comunication_MsjPredeterminado,Boletin_Info,notificaciones 
 from modulesApp.App.models import ConfSettings,ConfSettings_Atributo
 from django.db.models.aggregates import Count
 import time, json
@@ -36,9 +36,19 @@ def verifylast(asti):
     if ultimo.exists():
        ultimo[0]
          
-    return ultimo[0]   
+    return ultimo[0] 
+def verifylastactividad(asti):
+    
+    tema=capacitacion_ComponentesActividades.objects.get(pk=asti).fk_componenteformacion
+    ultimo=capacitacion_ComponentesActividades.objects.filter(fk_componenteformacion=tema).order_by('-orden_presentacion')
+    print(ultimo)
+    if ultimo.exists():
+       ultimo[0].pk
+         
+    return ultimo[0].pk   
 def week(topico, usuario,ultimo):
-   
+    print('entrooo')
+    print(ultimo)
     rol=usuario.fk_rol_usuario
     userpu= AppPublico.objects.get(user_id=usuario)
     rango=ConfSettings_Atributo.objects.get(valor_setting='avance_temas')   
@@ -52,19 +62,22 @@ def week(topico, usuario,ultimo):
     mydate = mydate.replace(hour=00,minute=00,second=00, microsecond=00000)
       
     _isFree = False
-    if str(rol) == 'Estudiante':
+    if str(rol) == 'Estudiante' or str(rol) == 'Interesado':
       if rango.status_setting == 1:    
          semanatest=capacitacion_Examenes.objects.filter(fk_nodo_Grupo_integrantes=nodosuser,fecha_final__gte=mydate) 
          print(semanatest)
          print(datos['max'])
          if semanatest.exists():
-            print('si')    
+            print('simanates')    
             if semanatest.count() >= int(datos['max']):
                ultimo_ver=semanatest.order_by('-fk_ActividadEvaluaciones__fk_componenteActividad__fk_componenteformacion__orden_presentacion')    
                print(ultimo_ver[0].fk_ActividadEvaluaciones.fk_componenteActividad.fk_componenteformacion.orden_presentacion)
                ultima_ast=capacitacion_ComponentesActividades.objects.filter(fk_componenteformacion=ultimo_ver[0].fk_ActividadEvaluaciones.fk_componenteActividad.fk_componenteformacion).order_by('-orden_presentacion')[0].pk
+               print('ultima_ast')
+               print( ultima_ast)
                if ultimo.pk == ultima_ast:
-                   
+                  print('igualitos')
+                  print(ultimo.pk)
                   _isFree = False
                else:
                   _isFree = True                
@@ -96,7 +109,7 @@ def weekend(topico, usuario):
     mydate = mydate.replace(hour=00,minute=00,second=00, microsecond=00000)
     
     _isFree = False
-    if str(rol) == 'Estudiante':
+    if str(rol) == 'Estudiante' or str(rol) == 'Interesado':
        semanatest=capacitacion_Examenes.objects.filter(fk_nodo_Grupo_integrantes=nodosuser,fecha_final__gte=mydate) 
        print(semanatest.count())
        print(datos['max'])
@@ -169,3 +182,44 @@ def jsons(datos):
      return data['datos_resumen'][0]['tema']
   else:
       return ""
+def create_notifiacaciones(dirigido,tipo,titulo,mensaje,url,nivel,modalidad): 
+    Pub_notify=notificaciones()
+    if tipo == "1":
+       visto=[]
+       objvisto={}
+       vistos = {}
+       objvisto["especifico"]= dirigido          
+       visto.append(objvisto or 0)
+       vistos['datos_resumen']=visto  
+       vision=json.dumps(vistos) 
+       Pub_notify.destinatario=vision 
+    elif tipo == "2":
+       visto=[]
+       objvisto={}
+       vistos = {}
+       objvisto["general"]= dirigido         
+       visto.append(objvisto or 0)
+       vistos['datos_resumen']=visto  
+       vision=json.dumps(vistos) 
+       Pub_notify.destinatario=vision 
+    elif tipo == "3":
+       visto=[]
+       objvisto={}
+       vistos = {}
+       objvisto["nodo"]=dirigido          
+       visto.append(objvisto or 0)
+       vistos['datos_resumen']=visto  
+       vision=json.dumps(vistos) 
+       Pub_notify.destinatario=vision     
+    Pub_notify.titulo_notificacion=titulo
+    Pub_notify.descripcion_texto=mensaje
+    Pub_notify.url_anexo=url                       
+    Pub_notify.tipo_mensaje=tipo
+    Pub_notify.flag_mensaje=nivel
+    Pub_notify.fecha_notificacion=datetime.datetime.now()
+    Pub_notify.fk_public_remitente_id=1
+    Pub_notify.marca_eliminar="1"         
+    Pub_notify.fk_modalidad_notificacion=ConfTablasConfiguracion.objects.get(valor_elemento=modalidad)
+    Pub_notify.request_response=0 
+    Pub_notify.save()
+ 

@@ -8,18 +8,18 @@
     <form id="formProgramas" class="form">
        <div class="modal-body">
         
-        <div class="form-group col-md-6">
-            <label id="modalidad" for="urlProgra" class="col-form-label" >Tipo de Notificacion</label>
-            <select class="form-control" name="modalidad" id="modalidad" 
+        <div class="form-group col-md-12">
+            <label id="modalidad" for="urlProgra" class="col-form-label" >Tipo de Aviso</label>
+            <select class="form-control" name="modalidad" id="modalidad"  onchange="renderizarcombonot(this)"
             > 
                <option value="null" selected>Seleccione una opcion</option>
-               <option value="0"  {% if tipo.tipo == '0' %}selected{% endif %}>Mensaje</option>
+               <option value = "0"  {% if tipo.tipo == '0' %}selected{% endif %}>Mensaje</option>
               
-               <option value="1"  {% if tipo.tipo == '1' %}selected{% endif %}>Notificacion</option>
+               <option value = "1"  {% if tipo.tipo == '1' %}selected{% endif %}>Notificacion</option>
                
             </select> 
         </div>
-        <div class="form-group col-md-6">   
+        <div class="form-group col-md-12">   
         <label id="modalidad" for="urlProgra" class="col-form-label" >Cuando</label>
        
        <select class="form-control" name="modalidad_Cuando" id="modalidad_Cuando" > 
@@ -30,11 +30,12 @@
 
 </select> 
 </div> 
-        
+
+
        </div>
        <div class="modal-footer">
-         <button type="button" class="btn btn-danger" data-dismiss="modal"><i
-            class="fas fa-trash"> </i> Eliminar </button>
+         <button class="btn btn-danger" onclick="destroyNotificaciones('{{tipo.pk}}')"><i
+            class="fas fa-trash" > </i> Eliminar </button>
           <button type="button" class="btn btn-danger" data-dismiss="modal"><i
                 class="fas fa-arrow-left mr-2"></i>Back</button>
           <button type="submit" class="btn btn-primary">Save<i class="fas fa-save ml-2"></i></button>

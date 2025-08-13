@@ -3,8 +3,9 @@ from django.db.models import Q
 from django.http import HttpResponse, JsonResponse
 from django.template import loader
 import sys
-from ..App.models import ConfMisfavoritos,ConfSettings,ConfSettings_Atributo,ConfTablasConfiguracion,AppPublico
-from ..Capacitacion.models import EscalasEvaluaciones,EscalasCalificacion
+from ..App.models import ConfMisfavoritos,ConfSettings,ConfSettings_Atributo,ConfTablasConfiguracion,AppPublico,notific_likes
+from ..Capacitacion.models import EscalasEvaluaciones,EscalasCalificacion,capacitacion_ComponentesActividades
+from ..Organizational_network.models import nodos_gruposIntegrantes
 from django.shortcuts import render
 from django.template.defaulttags import register
 from django.http.response import HttpResponseForbidden
@@ -773,3 +774,36 @@ def paginar(request):
     }
 
     return JsonResponse(response)                
+def likesleccion(request):
+    if request.method == "POST":
+        if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+            usuario=request.user
+            userpu= AppPublico.objects.get(user_id=usuario)
+            print(userpu) 
+            nodosuser=nodos_gruposIntegrantes.objects.get(fk_public=userpu)
+            rol=usuario.fk_rol_usuario
+            print(nodosuser)
+            try:
+                if request.body:
+                    data=json.load(request)
+                    idStr=data['pk']
+                    nit=data['estado']
+                    programar=[]
+                    obj={}
+                    datos = {}
+                    obj[str(nit)]=1                               
+                    programar.append(obj or 0)
+                    datos['datos_resumen']=programar
+                    leccion=capacitacion_ComponentesActividades.objects.get(pk=idStr) 
+                    print(leccion.pk)
+                    likes=notific_likes.objects.create()
+                    likes.fk_leccion=leccion.pk
+                    likes.fk_nodo_Grupo_integrantes=nodosuser
+                    likes.valor_contador=datos
+                    likes.save()
+                    print(data)
+                return JsonResponse({"message":"ok"}, status=200)                
+            except Exception as e:
+               print(e)
+               return JsonResponse({"message":"error"}, status=500)     
+           

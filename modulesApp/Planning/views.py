@@ -1348,6 +1348,7 @@ def contenidoListaExterna(request):
     if request.method == "POST":
 
         lista = configuraciones.objects.get(valor_elemento='Tipo_Atributo_Hijos_Lista')
+        print(lista)
         listas = json.loads(lista.datos_adicional.replace("\'", "\""))
         context['data'] = listas.keys()
                 

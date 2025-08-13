@@ -80,6 +80,7 @@ urlpatterns = [
     path('RenderListapublicar', views.RenderListaspublicar, name="RenderListaspublicar"),
     path('savetestpublicar', views.savetestpublicar, name="savetestpublicar"),
     path('Edittestpublicar', views.Edittestpublicar, name="Edittestpublicar"),
+    path('notific_present', views.notific_present, name="notific_present"),
     # Scales
     
 

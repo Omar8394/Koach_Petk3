@@ -78,6 +78,9 @@ def login_view(request):
                         messages.error(request, "Error to generate code activaction")
                 else:
                     messages.error(request, status_user['estado'] +":"+ status_user['mensaje'])                           
+                if status_user['estado'] == 'user_account_suspended':
+                   messages.error(request, "Your account has been suspended for more information contact support.")
+                   logout(request) 
              else:
                 messages.error(request, form.errors.as_text())              
          return render(request, "index.html",{"login_show":True})
@@ -104,7 +107,7 @@ def register_view(request):
                       nodo_inicial.fk_nodogrupo=nodos[0]
                       nodo_inicial.fk_public=publico
                       nodo_inicial.fecha_incorporacion=datetime.datetime.now()
-                      nodo_inicial.status_integrante=ConfTablasConfiguracion.objects.get(valor_elemento='Status_activo')
+                      nodo_inicial.status_integhhrante=ConfTablasConfiguracion.objects.get(valor_elemento='Status_activo')
                       nodo_inicial.save()
                    rango=ConfSettings_Atributo.objects.filter(valor_setting='security_verify')
                    rango_dias=ConfSettings_Atributo.objects.filter(valor_setting='security_expiracion')
@@ -131,9 +134,9 @@ def register_view(request):
                        "titulo": "El enlace de registro ha sido enviado", "urlimage": settings.EMPRESA_SRC_LOGO,
                        "imagelocal": settings.EMPRESA_SRC_LOGO}
                       return render(request, "information_view.html", information)
-                    else:
-                       messages.success(request, "Te has registrado con exito inicia session para ingresar.")
-                       login_show = True
+                
+                   messages.success(request, "Te has registrado con exito inicia session para ingresar.")
+                   login_show = True
             else:
                 messages.error(request, form.errors.as_text())
     return render(request, "index.html",{"login_show":login_show})
@@ -311,6 +314,7 @@ def recovery_method_question(request):
         return redirect("/")
     else:
         status_user = None
+        
         if request.session.get("user_email"):
             email = request.session.get("user_email")
             context = {"user_email": email}
@@ -336,8 +340,11 @@ def recovery_method_question(request):
                         answer = form.cleaned_data.get("secrettext")
                         if answer == status_user['user'].respuesta_secreta:
                             tipo_operacion = ConfTablasConfiguracion.objects.filter(valor_elemento="tv_recuperar_cuenta")[0]
+                            status=ConfTablasConfiguracion.objects.filter(valor_elemento="user_active")[0]
                             code = str(get_verification_code(status_user['user'],3,tipo_operacion))
                             if code:
+                                User.objects.filter(email__exact=email).update(fk_status_cuenta=status)
+                                
                                 return redirect('security:account_recovery',activation_key=str(code))
                             else:
                                 msg = "Error to generate code activaction"

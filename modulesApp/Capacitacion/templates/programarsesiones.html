@@ -111,7 +111,7 @@ formActividad.addEventListener('submit', (e)=>{
          if (text.message == "error") makeMessage(4, "{% translate 'Error' %}", "{% translate 'Ha ocurrido un error y no se pudo procesar su solicitud' %}", 'fa fa-exclamation-triangle')
          else makeMessage(1, "{% translate 'Muy Bien!' %}", "{% translate 'Registro guardado' %}", "fa fa-check")
           stopLoading()
-		  window.location.href = `{% url 'createactividades' %}?id=${padre}`
+		 
       })
 	}else{
 		setLoading()
@@ -128,7 +128,7 @@ formActividad.addEventListener('submit', (e)=>{
         if (text.message == "error") makeMessage(4, "{% translate 'Error' %}", "{% translate 'Ha ocurrido un error y no se pudo procesar su solicitud' %}", 'fa fa-exclamation-triangle')
         else makeMessage(1, "{% translate 'Muy Bien!' %}", "{% translate 'Registro guardado' %}", "fa fa-check")
 		stopLoading()
-		window.location.href = `{% url 'createactividades' %}?id=${padre}`
+		
 				 
 
       })

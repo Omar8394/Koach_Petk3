@@ -27,15 +27,17 @@ class atributosxfichaxbloque(models.Model):
     
     id_atribxfichaxbloq = models.AutoField(primary_key=True)
     nombre_atrib = models.CharField(max_length=50, null=True, default="")
-    fk_ficha_bloque = models.ForeignKey(fichas_bloques, on_delete=models.CASCADE, default=None, null=True)
-    fk_tipodato = models.ForeignKey(ConfTablasConfiguracion, on_delete=models.DO_NOTHING, default=None, null=True)
-    fk_atribxfichaxbloq_padre = models.ForeignKey('self', on_delete=models.CASCADE, db_column='fk_tabla_padre', default=None, null=True)
     listaValores = models.TextField(null=True, default=None)
     min = models.IntegerField(default=0)
     max = models.IntegerField(default=0)
     status = models.SmallIntegerField(default=1)
-    orden_presentacion = models.SmallIntegerField(default=0)
-
+    datos_obligatorios=models.BooleanField()
+    orden_presentacion = models.SmallIntegerField(default=0)   
+    fk_ficha_bloque = models.ForeignKey(fichas_bloques, on_delete=models.CASCADE, default=None, null=True)
+    fk_tipodato = models.ForeignKey(ConfTablasConfiguracion, on_delete=models.DO_NOTHING, default=None, null=True)
+    fk_atribxfichaxbloq_padre = models.ForeignKey('self', on_delete=models.CASCADE, db_column='fk_tabla_padre', default=None, null=True)
+    
+    
     class Meta:
 
         ordering = ['orden_presentacion']

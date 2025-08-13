@@ -1,0 +1,17 @@
+
+<select class="form-control" name="categorys" id="categorys" onchange ="combopublic()"  required >
+    <option value= "ninguno"> selecione una opcion</option>
+    
+    {% for item in combadmin %}
+                 
+    <option value={{item.valor_elemento}}>{{item.desc_elemento}}</option>
+           
+    {% endfor%}
+    
+    
+      
+ </select>
+ <div class="input-group mt-3 ml-3" style="width: 60% !important; margin-top: 0rem !important; margin-left: 0rem !important;"  id="section">
+    
+               
+ </div>

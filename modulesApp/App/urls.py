@@ -34,6 +34,7 @@ urlpatterns = [
     path('App/settings/listaRol/', views.listaRol, name='listaRol'),
     path('App/settings/setRole/', views.setRole, name='setRole'),
     path('App/settings/paginar/', views.paginar, name='paginar'),
+    path('App/settings/likes/', views.likesleccion, name='likes'),
     #Security Settings
     
 

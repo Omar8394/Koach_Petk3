@@ -244,8 +244,13 @@ renderContent({{id}})
       })
       $("#nav-youtube-tab").click(() => {
          bankPage = 4
+         
       })
-
+      $("#nav-link-tab").click(() => {
+         bankPage = 5
+        
+         
+      })
       //
       //RESOURCES BANK - HTML objects
       //
@@ -295,6 +300,7 @@ renderContent({{id}})
          e.preventDefault()
          $("#insertBankBtn").attr("disabled", "disabled")
          if (bankPage === 1 || bankPage === 2) {
+            
             if (selectedResources.length > 0) {
                recursosArray.push(...selectedResources)
                $(`#summernote${selectedId}`).summernote('pasteHTML', renderResourcesHTML(selectedResources))
@@ -357,6 +363,35 @@ renderContent({{id}})
             }
 
          }
+         if (bankPage === 5) {
+            let HTMLstring = document.getElementById("urlLink").value
+            //alert(HTMLstring)
+               let tipo_recurso = "Tipo_link"
+              
+               dataObj = {
+                 titulo: document.getElementById("titleResource5").value,
+                 path: document.getElementById("urlLink").value,
+                 tipo_path: 1,
+                 compartido: document.getElementById("checkSharedCB5").checked,
+                 tipo_recurso,
+                 tags: $("#tagResource5").val().toLowerCase()
+               }
+               const response = await updateModel("{% url 'modalResourcesBank'%}", "Create", dataObj, null)
+               const text = JSON.parse(await response.text())
+               if (text.message == "error") {
+                   alerta(5)
+                   return
+               }
+               if (text.message == "Already exists") alerta(6)
+               if (text.message == "Perfect") alerta(1)
+              
+               $(`#summernote${selectedId}`).summernote('pasteHTML', HTMLstring)
+               document.querySelector("#addNewModalContent").innerHTML = ""
+               $("#addNewModal").modal("hide")
+            
+              
+            
+         }
          $("#insertBankBtn").removeAttr("disabled")
       })
       cleanBtn.addEventListener("click", (e) => {
@@ -378,6 +413,9 @@ renderContent({{id}})
             document.getElementById("checkSharedCB4").checked = false
             $("#titleResource4").val("")
             $("#tagResource4").tagsinput('removeAll')
+         }
+         if (bankPage === 5) {
+            clearSelectedResources()
          }
       })
    }
@@ -533,6 +571,10 @@ renderContent({{id}})
          if (type === "Recurso_vimeo") {
             recursoHTML = `<div style="padding:52.73% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/${path}" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>`
          }
+         if (type === "Tipo_link") {
+            
+            recursoHTML = `<a href="${path}"> ${path} </a>`
+         }
          HTMLstring += recursoHTML
       })
       return HTMLstring
@@ -629,8 +671,9 @@ renderContent({{id}})
             ],
             buttons: {
                resource: HelloButton
-             
+               
             },
+           
             callbacks: {
                onPaste: function (e) {
                   e.preventDefault()

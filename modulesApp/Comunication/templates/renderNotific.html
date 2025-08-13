@@ -1,0 +1,149 @@
+<div class="card shadow mb-4">
+    <!-- Card Header - Dropdown -->
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between" style="padding-bottom: 0.5rem !important; padding-left: 0.85rem !important;">
+        
+            <div class="input-group mt-3 ml-3" style="width: 60% !important; margin-top: 0rem !important; margin-left: 0rem !important;">
+                
+                <select id="comboGroup" class="form-control" onchange="renderizadorol('rol')" disabled>
+                    <option value="null" >Seleccionar Segun rol</option>
+                    
+                    {% for items in data %}
+									
+                    <option value={{items.valor_elemento}} >{{ items.desc_elemento }}</option>
+
+                    {% endfor %}
+                       
+                </select>
+                <input type="checkbox" class="float-right"  id="chec_destino" name="destino" onchange="toggle()">
+            
+            </div>
+            <div class="input-group mt-3 ml-3" style="width: 60% !important; margin-top: 0rem !important; margin-left: 0rem !important;"  id="sectionDetailed">
+    
+               
+            </div>
+               
+                
+               
+       
+    </div>
+    <!-- Card Body -->
+    <div class="card-body" style="padding: 0px; overflow-x: scroll;">
+        
+        <div class="section" style="height: 80vh">
+            <div class="row">
+                <div class="s4">	
+                    <ul class="nav" style="padding-left: 10px;">
+                        <li>
+                            <ul class=" notif-box animated fadeIn" id="Selectdw" aria-labelledby="notifDropdown" style="width: 400px; margin-top: 0px !important; background-color: darkgray">
+                                <div class="card" style="margin-bottom: 10px;">
+                                    <li style="list-style: none;">
+                                        
+                                        <div class="dropdown-title d-flex flex-row mt-3" style=" background-color: darkgray; color: whitesmoke; margin-top: 0px !important;">  
+                                            <div class="input-group ">
+                                                <input id="txtSearch2" type="text" class="form-control" placeholder="Buscar por Nombre">
+                                                <button id="txtSearch3" type="button" class="btn btn-icon btn-sm btn-success ml-1 handle" data-toggle="tooltip"
+                                                data-placement="top" title="Buscar" onclick="buscanombre()">
+                                                <i class="fas fa-search"></i>
+                                                </button>
+                                            </div>
+                                           
+                                        </div>
+                                        <div class="custom-control custom-checkbox ml-2">
+                                            <input type="checkbox" class="custom-control-input" name="checkDurationC" id="checkDurationC">
+                                            <label class="custom-control-label" for="checkDurationC">Seleccionar todos
+                                                
+                                            </label>
+                                         </div>
+                                        
+                                    </li>
+                                </div>
+                                
+                                    <li>
+                                        <div class="notif-scroll scrollbar-outer">
+                                            <div class="notif-center" id="rendertipo">
+                                           
+                                            </div>
+                                        </div>
+                                        
+                                    </li>
+                                    
+                                
+                               
+                                
+                            </ul>
+                        </li>
+                    </ul>
+                                                
+                                
+                </div>
+                <div class="col s8" style="padding-left: 0px;">
+                    <div class="card" style="background-color: darkgrey; margin-bottom: 0px;">
+                        
+                           
+                            <div class="row">
+                              
+                                <div class="col s11" style="padding-right: 0px; padding-left: 20px;">
+                                    <input id="txtSearch4" type="text" class="form-control" placeholder="Titulo Notificacion">
+                                    
+                                    <input id="txtSearch6" type="text" class="form-control" placeholder="Url Anexo">
+                                    <div class="form-group ">
+                                        <label id="modalidad" for="urlProgra" class="col-form-label" >Tipo de Notificacion</label>
+                                        <select class="form-control" name="Tipo_Notificacion" id="Tipo_Notificacion" 
+                                        > 
+                                           <option value="null" selected>Seleccione una opcion</option>
+                                           <option value="0"  >Especifico</option> 
+                                           <option value="1"  >General</option>
+                                           <option value="2"  >Nodo</option>
+                                        </select> 
+                                    </div>
+                                    <div class="form-group ">
+                                        <label id="modalidad" for="urlProgra" class="col-form-label" >Nivel de Advertencia</label>
+                                        <select class="form-control" name="Flag_mensaje" id="Flag_mensaje" 
+                                        > 
+                                           <option value="null" selected>Seleccione una opcion</option>
+                                           <option value="0"  >Critico</option> 
+                                           <option value="1"  >Advertencia</option>
+                                           <option value="2"  >Normal</option>
+                                        </select> 
+                                    </div>
+                                    <div class="form-group ">
+                                        <label id="modalidad" for="urlProgra" class="col-form-label" >Modalidad Notificacion</label>
+                                        <select class="form-control" name="Modalidad_Notificacion" id="Modalidad_Notificacion" 
+                                        > 
+                                           <option value="null" >Seleccione una opcion</option>
+                                          {% for item in data2 %}
+                                           <option value={{item.pk}} >{{item.desc_elemento}}</option>
+                                          {% endfor %}
+                                        </select> 
+                                    </div>
+                                    <div class="custom-control custom-checkbox ml-2">
+                                        <input type="checkbox" class="custom-control-input" name="checkDurationC" id="checkDurationC">
+                                        <label class="custom-control-label" for="checkDurationC">Requiere respuesta</label>
+                                     </div>
+                                     <div class="custom-control custom-checkbox ml-2">
+                                        <input type="checkbox" class="custom-control-input" name="checkDurationD" id="checkDurationD" >
+                                        <label class="custom-control-label" for="checkDurationD">Marca Eliminar</label>
+                                     </div>
+                                    <textarea class="form-control" name="message" id="text_mensaje" rows="5" placeholder="Descripcion Notificacion" ></textarea>
+                                </div>
+                                <div class="col-2 s1" >
+                                    
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" id="save" onclick="savenotificaciones()" class="btn btn-radius btn-azul">Save<i class="fas fa-save ml-2"></i></button>
+                                </div>
+                            </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+
+
+</div>
+</div>
+</div>

@@ -6,11 +6,12 @@ from django.http import HttpResponse, JsonResponse, HttpResponseForbidden
 from django.template import loader
 from django.template.loader import render_to_string
 from ..App.models import ConfTablasConfiguracion,AppPublico
-from ..Capacitacion.models import Estructuraprograma, capacitacion_ActSesiones_programar, capacitacion_Actividad_Sesiones, capacitacion_Actividad_leccion, capacitacion_Actividad_tareas, capacitacion_ComponentesActividades, capacitacion_EvaluacionesPreguntas, capacitacion_EvaluacionesPreguntasOpciones, capacitacion_LeccionPaginas, capacitacion_Recursos,capacitacion_componentesXestructura,componentesFormacion,capacitacion_Tag,capacitacion_TagRecurso,capacitacion_componentesPrerequisitos,EscalasEvaluaciones,capacitacion_ActividadEvaluaciones,capacitacion_EvaluacionesBloques,capacitacion_ActividadesTiempoReal,capacitacion_Examenes,capacitacion_ExamenesResultado,capacitacion_NotificacionesMensajesXactividad,capacitacion_HistoricoActividades,capacitacion_tiempoxevaluaciones
+from ..Capacitacion.models import Estructuraprograma, capacitacion_ActSesiones_programar, capacitacion_Actividad_Sesiones, capacitacion_Actividad_leccion, capacitacion_Actividad_tareas, capacitacion_ComponentesActividades, capacitacion_EvaluacionesPreguntas, capacitacion_EvaluacionesPreguntasOpciones, capacitacion_LeccionPaginas, capacitacion_Recursos,capacitacion_componentesXestructura,componentesFormacion,capacitacion_Tag,capacitacion_TagRecurso,capacitacion_componentesPrerequisitos,EscalasEvaluaciones,capacitacion_ActividadEvaluaciones,capacitacion_EvaluacionesBloques,capacitacion_ActividadesTiempoReal,capacitacion_Examenes,capacitacion_ExamenesResultado,capacitacion_NotificacionesMensajesXactividad,capacitacion_HistoricoActividades,capacitacion_tiempoxevaluaciones,capacitacion_SesionesRealizadas
 from ..Organizational_network.models import nodos_grupos,nodos_gruposIntegrantes,nodos_PlanFormacion
 from ..Comunication.models import Comunication_MsjPredeterminado,Boletin_Info,Entrenamiento_Post 
 import time, json
 import sys
+from ..Capacitacion.methods import create_notifiacaciones
 from decimal import Decimal
 from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from django.template.defaulttags import register
@@ -24,8 +25,9 @@ from django.core.files.storage import FileSystemStorage
 import os
 from django.db.models import Count, Sum, FloatField
 from ..Security.models import User
-from .methods import finalizar_componente,verifylast,week
+from .methods import finalizar_componente,verifylast,week,verifylastactividad
 import datetime
+from django.utils import timezone
 TITULOPUBLIC = {'id_nodoGrupo_Integrantes':'#', 'fk_public': 'Usuario',  'fecha_inicio': 'fecha inicio', 'ultima_actividad': 'ultima actividad'}
 # Create your 
 # views here.
@@ -1149,7 +1151,7 @@ def getModalResourcesBank(request):
                 data = json.load(request)
                 print(data)
                 if data["method"] == "Show":
-                    #nananananananana batmannnn
+                    print('nananananananana batmannnn')
                     recursos = capacitacion_Recursos.objects.all() 
                     recursos = recursos.order_by('-id_recurso')[:10]
                     tags = capacitacion_Tag.objects.all().order_by('desc_tag')
@@ -2403,6 +2405,7 @@ def renderstudent(request):
 def verpaginas_student(request):
   id=request.GET.get('id')
   print(id)
+  print('jkkkkk')
   compActividad=capacitacion_ComponentesActividades.objects.get(pk=id)    
   estru=capacitacion_componentesXestructura.objects.get(fk_componetesformacion=compActividad.fk_componenteformacion)    
   print('titi')
@@ -2424,11 +2427,17 @@ def verpaginas_student(request):
     elif str(compActividad.fk_tipocomponente) =='Evaluacion':
          test=capacitacion_ActividadEvaluaciones.objects.get(fk_componenteActividad=compActividad)
          test_app=False
-         
+         duraciontest=False
          usuario=request.user 
          userpu= AppPublico.objects.get(user_id=usuario) 
-         nodosuser=nodos_gruposIntegrantes.objects.get(fk_public=userpu)
+         nodosuser=nodos_gruposIntegrantes.objects.get(fk_public=userpu)      
          Examen=capacitacion_Examenes.objects.filter(fk_nodo_Grupo_integrantes=nodosuser,fk_ActividadEvaluaciones=test)   
+         duracion=capacitacion_tiempoxevaluaciones.objects.filter(fk_evaluacion=test,fk_nodos=nodosuser.fk_nodogrupo,Hasta__gte=datetime.datetime.now())
+         
+         
+         if duracion.exists():
+             duraciontest=True
+             
          print(Examen)
          print('lo')
          if Examen.exists():
@@ -2437,15 +2446,17 @@ def verpaginas_student(request):
                  if item.puntuacion_obtenida>=test.calificacion_aprobar:
                     test_app=True 
                         
-         context = {'test':test,'id':id,'test_app':test_app,'Examen':Examen,'tema':estru.fk_componetesformacion,'estru':estru.pk}
+         context = {'duraciontest':duraciontest,'test':test,'id':id,'test_app':test_app,'Examen':Examen,'tema':estru.fk_componetesformacion,'estru':estru.pk}
          print(context)
          html_template = (loader.get_template('indestest.html')) 
     elif str(compActividad.fk_tipocomponente) =='Sesiones':
+         usuario=request.user 
+         userpu= AppPublico.objects.get(user_id=usuario)
          sesiones=capacitacion_Actividad_Sesiones.objects.get(fk_componenteActividad=compActividad)
          programar=capacitacion_ActSesiones_programar.objects.get(id_capacitacionActividadSesiones=sesiones)
-         context = {'programar': programar,'sesiones':sesiones,'id':id,'tema':estru.fk_componetesformacion,'estru':estru.pk,'tipo':str(compActividad.fk_tipocomponente.desc_elemento)}
+         context = {'user':userpu.pk,'programar2': programar,'programar': programar.pk,'sesiones':sesiones,'id':id,'tema':estru.fk_componetesformacion,'estru':estru.pk,'tipo':str(compActividad.fk_tipocomponente.desc_elemento)}
          print(context)
-         html_template = (loader.get_template('student_sesiones.html'))         
+         html_template = (loader.get_template('irasesion.html'))         
   else:
       context={}
       html_template = (loader.get_template('page-aviso.html')) 
@@ -2469,7 +2480,7 @@ def logUser(request):
                     fecha = datetime.datetime.now()
                     print(fecha)
                     culminado = data["estado"]
-                    historial=capacitacion_HistoricoActividades.objects.filter(fk_componenteXestructura_id=data['estru'])
+                    historial=capacitacion_HistoricoActividades.objects.filter(fk_componenteXestructura_id=data['estru'],fk_nodo_Grupo_integrantes=nodosuser)
                     if historial.exists():
                      datos=json.loads(historial[0].datos_resumen)
                      print(datos)
@@ -2502,8 +2513,33 @@ def logUser(request):
                       historia.fk_nodo_Grupo_integrantes=nodosuser
                       historia.fk_componenteXestructura_id=idStr
                       historia.save()
-                        
-                      finalizar_componente(userpu,idStr)  
+                      print('por aqui se va pa roma')
+                      if verifylastactividad(idA) == idA:  
+                          print('si es ultima actividad')                                  
+                          if finalizar_componente(userpu,idStr):
+                              fecha_ini=capacitacion_ActividadesTiempoReal.objects.filter(fk_nodo_Grupo_integrantes=nodosuser,culminado=1,fk_componenteActividades__fk_componenteformacion=capacitacion_ComponentesActividades.objects.get(pk=idA).fk_componenteformacion).order_by('fk_componenteActividades')[0].fecha_realizado
+                              fecha_fin=capacitacion_ActividadesTiempoReal.objects.filter(fk_nodo_Grupo_integrantes=nodosuser,culminado=1,fk_componenteActividades__fk_componenteformacion=capacitacion_ComponentesActividades.objects.get(pk=idA).fk_componenteformacion).order_by('-fk_componenteActividades')[0].fecha_realizado
+                              programar=[]
+                              obj={}
+                              datos = {}
+                              obj["fecha_ini"]=str(fecha_ini) 
+                              obj["fecha_fin"]=str(fecha_fin)              
+                              obj["tema"]=str(capacitacion_ComponentesActividades.objects.get(pk=idA).fk_componenteformacion_id)
+                              obj["ultima_Actividad"]=str(idA)                              
+                              programar.append(obj or 0)
+                              datos['datos_resumen']=programar
+                              print(datos)
+                              historial=capacitacion_HistoricoActividades.objects.create()
+                              historial.fk_componenteXestructura=capacitacion_componentesXestructura.objects.get(fk_componetesformacion=capacitacion_ComponentesActividades.objects.get(pk=idA).fk_componenteformacion)
+                              historial.fk_nodo_Grupo_integrantes=nodosuser
+                              historial.datos_resumen=json.dumps(datos)
+                              historial.estatus_lider=0
+                              historial.save()
+                              deletehistori=capacitacion_ActividadesTiempoReal.objects.filter(fk_nodo_Grupo_integrantes=nodosuser, fk_componenteActividades__fk_componenteformacion = capacitacion_ComponentesActividades.objects.get(pk=idA).fk_componenteformacion)
+                              deletehistori.delete()
+                      else:
+                          print('no es ultima')
+                      
                 return JsonResponse({"message":"ok"}, status=200)                
             except Exception as e:
                print(e)
@@ -2616,7 +2652,7 @@ def takeExam(request):
         else:
            Examen=capacitacion_Examenes.objects.get(fk_nodo_Grupo_integrantes=nodosuser,fk_ActividadEvaluaciones=test)   
        
-    context = {'bloques':bloques,'test':test,'examen_id': Examen.pk,'tipos':tipo}
+    context = {'bloques':bloques,'test':test,'examen_id': test.pk,'tipos':tipo}
     print(context)
     html_template = (loader.get_template('contenidoExamen.html'))
     return HttpResponse(html_template.render(context, request))    
@@ -2632,7 +2668,7 @@ def contenidoTest(request):
                 respuestas=data["respuestas"] 
                 if respuestas:
                     total=0 
-                    examen=capacitacion_Examenes.objects.get(pk=data['examenesid'])          
+                    examen=capacitacion_Examenes.objects.get(fk_ActividadEvaluaciones_id=data['examenesid'])          
                     for resp in respuestas:
                         opcionRespuesta=capacitacion_ExamenesResultado.objects.create()
                         opcion=capacitacion_EvaluacionesPreguntasOpciones.objects.get(pk=resp['opcionID'])
@@ -2716,8 +2752,8 @@ def contenidoTest(request):
                               datos = {}
                               obj["fecha_ini"]=str(fecha_ini) 
                               obj["fecha_fin"]=str(fecha_fin)              
-                              obj["tema"]=str(examen.fk_ActividadEvaluaciones.fk_componenteActividad.fk_componenteformacion)
-                              obj["ultima_Actividad"]=str(examen.fk_ActividadEvaluaciones.fk_componenteActividad)
+                              obj["tema"]=str(examen.fk_ActividadEvaluaciones.fk_componenteActividad.fk_componenteformacion_id)
+                              obj["ultima_Actividad"]=str(examen.fk_ActividadEvaluaciones.fk_componenteActividad_id)
                               obj["nota"]=str(examen.puntuacion_obtenida)
                               programar.append(obj or 0)
                               datos['datos_resumen']=programar
@@ -2741,11 +2777,31 @@ def viewresult_test(request):
     usuario=request.user
     userpu= AppPublico.objects.get(user_id=usuario) 
     nodosuser=nodos_gruposIntegrantes.objects.get(fk_public=userpu)
-    test=capacitacion_Examenes.objects.get(pk=id,fk_nodo_Grupo_integrantes=nodosuser)
-    context = {'test':test,'id':test.fk_ActividadEvaluaciones.fk_componenteActividad_id}
+    compActividad=capacitacion_ActividadEvaluaciones.objects.get(pk=id)    
+    acticidades=compActividad.fk_componenteActividad
+    comptemas=capacitacion_ActividadEvaluaciones.objects.get(pk=id).fk_componenteActividad.fk_componenteformacion
+    estru=capacitacion_componentesXestructura.objects.get(fk_componetesformacion=comptemas)    
+    print('titi000')
+    print(compActividad)
+    test=capacitacion_Examenes.objects.get(fk_ActividadEvaluaciones_id=id,fk_nodo_Grupo_integrantes=nodosuser)
+    if test.status_examen == "2":
+       context = {'test':test,'id':test.fk_ActividadEvaluaciones.fk_componenteActividad_id}
+    
+       html_template = (loader.get_template('ver_resultados_test.html'))
+       return HttpResponse(html_template.render(context, request))  
+    elif test.status_examen == "1":
+         print('evaluacion aprobada')
+         if week(estru,request.user,acticidades):
+            context = {'test':test,'id':test.fk_ActividadEvaluaciones.fk_componenteActividad_id}
    
-    html_template = (loader.get_template('ver_resultados_test.html'))
-    return HttpResponse(html_template.render(context, request))        
+            html_template = (loader.get_template('ver_resultados_test.html'))
+            return HttpResponse(html_template.render(context, request)) 
+         else: 
+            test=capacitacion_Examenes.objects.get(fk_ActividadEvaluaciones_id=id,fk_nodo_Grupo_integrantes=nodosuser)
+            context = {'test':test,'id':test.fk_ActividadEvaluaciones.fk_componenteActividad_id}
+   
+            html_template = (loader.get_template('page-aviso.html')) 
+            return HttpResponse(html_template.render(context, request))      
 def getModalNewnotifi(request):            
    if request.method == "POST":
         if request.headers.get('x-requested-with') == 'XMLHttpRequest':
@@ -2769,6 +2825,12 @@ def getModalNewnotifi(request):
                        print(context)
                        html_template = (loader.get_template('modalAddnotifi.html'))
                        return HttpResponse(html_template.render(context, request))            
+                    elif data["method"] == "Delete":
+                         print(data)
+                         notifis=capacitacion_NotificacionesMensajesXactividad.objects.get(pk=data['id'])
+                         notifis.delete()
+                         return JsonResponse({"message": "delete"})
+                         # create_notifiacaciones("todos","2","Nueva Leccion Creada","Se ha creado una nueva leccion",None,"1","Notific_cap")
                     elif data["method"] == "Create":
                         print(data)
                         notifis=capacitacion_NotificacionesMensajesXactividad.objects.filter(fk_actividad_componente=data['id'])
@@ -2794,6 +2856,7 @@ def getModalNewnotifi(request):
                                notifi.fk_notificacionActividad=mensaje[0].pk
                              
                          notifi.save()
+                         create_notifiacaciones("todos","2","Nueva Leccion Creada","Se ha creado una nueva leccion",None,"1","Notific_cap")
                         return JsonResponse({"message": "ok"})
             except Exception as e:
                print(e)
@@ -2831,7 +2894,7 @@ def indexHistory(request):
           context = {'keys' : TITULOPUBLIC,'plan': paginas(request, integrantes),'grupos':grupos,'integrantes':integrantes}
                         
           html_template = (loader.get_template('Historial.html'))
-    elif  str(rol) == "Estudiante" : 
+    elif  str(rol) == "Estudiante" or str(rol) == 'Interesado': 
           integrantes=nodos_gruposIntegrantes.objects.filter(fk_public=persona)  
           context = {'keys' : TITULOPUBLIC,'plan': paginas(request, integrantes),'rol':str(rol)}
                        
@@ -3010,8 +3073,9 @@ def RenderListaspublicar(request):
                     else:
                        hijo=nodos_grupos.objects.filter(if_gruponodo=data['pk'])
                        context = {'grupo':hijo,'elegido':hijo[0]}
-                    html_template = (loader.get_template('comboboxnodo.html'))
+                    html_template = (loader.get_template('comboboxnodo.html')) 
                     return HttpResponse(html_template.render(context, request))
+                
          except Exception as e:
                print(e)
                return JsonResponse({"message":"error"}, status=500)
@@ -3062,3 +3126,24 @@ def Edittestpublicar(request):
             except Exception as e:
                print(e)
                return JsonResponse({"message":"error"}, status=500)           
+@login_required(login_url="/login/")
+def notific_present(request):
+    if request.method == "POST":
+        if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+            try:
+               context = {}
+               title=False
+               if request.body:                 
+                  data = json.load(request)
+                                 
+                  if data["method"] == "Review":
+                     act=capacitacion_SesionesRealizadas.objects.create()
+                     
+                     print(data)
+                     
+                
+                  return JsonResponse({"message":"ok"}, status=200)  
+            except Exception as e:
+               print(e)
+               return JsonResponse({"message":"error"}, status=500)       
+            

@@ -32,12 +32,46 @@
             <div class="container-fluid">
 
                 <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
-                    
+                    <li class="nav-item dropdown hidden-caret">
+                        <a class="nav-link dropdown-toggle" href="#" id="messageDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fa-solid fa-hands-praying"></i>
+                        </a>
+                        <ul class="dropdown-menu messages-notif-box animated fadeIn" aria-labelledby="messageDropdown">
+                           
+                            <li>
+                                <div class="dropdown-title d-flex justify-content-between align-items-center">
+                                    Peticion de Oraciones 									
+                                    <!-- <a href="#" class="small">Mark all as read</a> -->
+                                </div>
+                            </li>
+                            <li>
+                                <div class="message-notif-scroll scrollbar-outer">
+                                    <div class="notif-center">
+                                        <a href="{% url 'createnotify' %}" target="_blank" rel="noopener noreferrer">
+                                            <div class="notif-icon notif-default"> 
+                                                <i class="fa-solid fa-hands-praying"></i>
+                                            </div>
+                                            <div class="notif-content mt-2">
+                                                <!-- <span class="subject">Jimmy Denis</span> -->
+                                                <span class="">Crear Peticion <i class="fa fa-angle-right ml-5"></i> </span>
+                                                <!-- <span class="time">5 minutes ago</span>  -->
+                                                
+                                            </div>
+                                            
+                                        </a>
+                                        
+                                    </div>
+                                </div>
+                            </li>
+                            
+                        </ul>
+                    </li>
                     <li class="nav-item dropdown hidden-caret">
                         <a class="nav-link dropdown-toggle" href="#" id="messageDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fa fa-envelope"></i>
                         </a>
                         <ul class="dropdown-menu messages-notif-box animated fadeIn" aria-labelledby="messageDropdown">
+                           
                             <li>
                                 <div class="dropdown-title d-flex justify-content-between align-items-center">
                                     Email 									
@@ -70,15 +104,15 @@
                     <li class="nav-item dropdown hidden-caret">
                         <a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fa fa-bell"></i>
-                            <span class="notification bg-danger">4</span>
+                            <span id="queryspan"></span>
                         </a>
-                        <ul class="dropdown-menu notif-box animated fadeIn" aria-labelledby="notifDropdown" style="width:650px;">
+                        <ul class="dropdown-menu notif-box animated fadeIn" id="Selectdw" aria-labelledby="notifDropdown" style="width:400px; background-color: rgb(19, 15, 48);">
                             <div class="container">
                                 <li>
                                     
-                                    <div class="dropdown-title d-flex flex-row mt-3" style="background-color:#1572e8; color: whitesmoke;">  
+                                    <div class="dropdown-title d-flex flex-row mt-3" style="background-color: rgb(78, 78, 99); color: whitesmoke;"> 
                                         <div class="float-left">
-                                            <span class="h3">4</span>
+                                            <span class="h3" id="queryh"></span>
                                         </div>
                                         <span class="ml-2 mt-1">Notificaciones Pendientes</span> 
                                         
@@ -89,50 +123,13 @@
                             
                             <li>
                                 <div class="notif-scroll scrollbar-outer">
-                                    <div class="notif-center">
-                                        <a href="#">
-                                            <div class="notif-icon notif-primary"> <i class="fa fa-user-plus"></i> </div>
-                                            <div class="notif-content">
-                                                <span class="block">
-                                                    New user registered
-                                                </span>
-                                                <span class="time">5 minutes ago</span> 
-                                            </div>
-                                        </a>
-                                        <a href="http://127.0.0.1:8000/Dashboard?">
-                                            <div class="notif-icon notif-primary"> <i class="fa fa-user-plus"></i> </div>
-                                            <div class="notif-content">
-                                                <span class="block">
-                                                    New user registered
-                                                </span>
-                                                <span class="time">5 minutes ago</span> 
-                                            </div>
-                                        </a>
-                                        <a href="#">
-                                            <div class="notif-icon notif-success"> <i class="fa fa-comment"></i> </div>
-                                            <div class="notif-content">
-                                                <span class="block">
-                                                    Rahmad commented on Admin
-                                                </span>
-                                                <span class="time">12 minutes ago</span> 
-                                            </div>
-                                        </a>
+                                    <div class="notif-center" id="notif-center">
                                         
-                                        <a href="#">
-                                            <div class="notif-icon notif-danger"> <i class="fa fa-heart"></i> </div>
-                                            <div class="notif-content">
-                                                <span class="block">
-                                                    Farrah liked Admin
-                                                </span>
-                                                <span class="time">17 minutes ago</span> 
-                                            </div>
-                                        </a>
                                     </div>
                                 </div>
                             </li>
-
                             <li>
-                                <a class="see-all"  href="javascript:void(0);">See all notifications<i class="fa fa-angle-right"></i> </a>
+                                <a class="see-all"  href="{% url 'verNotifications' %}" style="color: whitesmoke;" >Ver todas las notificaciones<i class="fa fa-angle-right"></i> </a>
                             </li>
                         </ul>
                     </li>
@@ -508,8 +505,96 @@
                 }
             })
             
-            
+           
+			$(document).ready(function(){
+				
+				function rendernumero() {
+				
+					fetch("{% url 'notificacionesindex' %}",  {
+						...fetchObject,
+						body: JSON.stringify({
+						contenido:"<span>"
 
+						})
+						
+						
+					})
+					.then(async (res) => {
+						let valor = JSON.parse(await res.text())
+						// document.querySelector("#queryspan").classList.remove= ("notification")
+						document.querySelector("#queryspan").className= ("notification")
+						document.querySelector("#queryspan").innerHTML=valor.numer
+						document.querySelector("#queryh").innerHTML=valor.numer
+						let numero= valor.numer
+						numeroNotify(numero)
+						
+					})
+					.then( () => {
+						rendernotify()
+					})
+				}
+
+				function rendernotify(){
+					fetch("{% url 'notificacionesindex' %}",  {
+						...fetchObject,
+							body: JSON.stringify({
+							contenido:"<li>"
+
+						})
+	
+					})
+					.then(async (res) => {
+						result = await res.text()
+							
+						// document.getElementById("li_notify").classList.add= ("dropdown")
+						document.querySelector("#notif-center").innerHTML= result 
+						// document.getElementById("li_notify").innerHTML = result
+					})
+				}
+
+				rendernumero()
+
+			}); 
+
+			function numeroNotify(num){
+				
+				if (num !== 0){
+
+					if (!("Notification" in window)){
+						alert("Tu Navegador no Soporta Notificaciones")
+					}else if(Notification.permission === "granted"){
+						notify()
+					}else if(Notification.permission !== "denied"){
+						Notification.requestPermission(function(permission){
+							
+							if (Notification.permission === "granted"){
+								notify()
+							}
+						})
+					}
+
+
+					function notify(){
+						Push.create("Notificaciones", {body:"Tienes Algunas Notificaciones Pendientes",
+						icon:"/static/assets/img/img_notify1.jpg",
+						timeout:6000,
+						onClick: function()
+						{
+							// console.log("En Cristo somos mas que vencedores");
+							id_Course=0
+							window.location.href ="{% url 'verNotifications' %}";
+							this.close();
+						}
+
+						})
+					}
+				}
+
+			}
+
+			
+
+			
         </script>
     {% endblock javascripts %}
     

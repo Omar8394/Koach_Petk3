@@ -17,6 +17,8 @@
                aria-controls="nav-upload" aria-selected="false">Upload</a>
             <a class="nav-link" id="nav-youtube-tab" data-toggle="tab" href="#nav-youtube" role="tab"
                aria-controls="nav-youtube" aria-selected="false">Video</a>
+            <a class="nav-link" id="nav-link-tab" data-toggle="tab" href="#nav-link" role="tab"
+               aria-controls="nav-link" aria-selected="false">links</a>   
          </div>
       </nav>
       <div class="tab-content" id="nav-tabContent">
@@ -46,8 +48,9 @@
                   <div class="resources-item-front" style="background: url('{% static 'assets/img/audio-thumbnail.png' %}'); background-size: contain; background-position:center; background-repeat: no-repeat;">
                   {% elif recurso.fk_tipoRecurso.valor_elemento == 'Tipo_pdf'%}
                   <div class="resources-item-front" style="background: url('{% static 'assets/img/pdf-thumbnail.png' %}'); background-size: contain; background-position:center; background-repeat: no-repeat;">
-                  {% endif %}
-                     
+                  {% elif recurso.fk_tipoRecurso.valor_elemento == 'Tipo_link'%}
+                  <div class="resources-item-front" style="background: url('{% static 'assets/img/pdf-thumbnail.png' %}'); background-size: contain; background-position:center; background-repeat: no-repeat;">
+                  {% endif %}   
                   </div>
                   <div class="resources-item-details">
                      <div class="resources-item-description">
@@ -159,6 +162,38 @@
                <div id="previewYoutube" class="form-row">
 
                </div>
+            </form>
+         </div>
+         <div class="tab-pane fade" id="nav-link" role="tabpanel" aria-labelledby="nav-link-tab">
+            <form class="form" id="formlink">
+               <div class="form-row">
+                  <div class="form-group col-12">
+                     <label class="col-form-label" for="urlResource">Pegar link</label>
+                     <div class="input-group">
+                        <input type="text" class="form-control" id="urlLink" name="urlLink" placeholder="Enter Link" required>
+                        
+                     </div>
+                  </div>
+               </div>
+               <div class="form-row">
+                  <div class="form-group col-12">
+                     <label class="col-form-label mr-1" for="titleResource5">Title</label>
+                     <input type="text" id="titleResource5" name="titleResource" placeholder="Type a title" class="form-control" required>
+                  </div>
+               </div>
+               <div class="form-row">
+                  <div class="form-group col-md-5 m-auto">
+                     <div class="custom-control custom-checkbox ml-2">
+                        <input type="checkbox" class="custom-control-input" name="checkSharedCB" id="checkSharedCB5">
+                        <label class="custom-control-label" for="checkSharedCB5">Shared resource</label>
+                     </div>
+                  </div>
+                  <div class="form-group col-md-7">
+                     <label class="col-form-label mr-1" for="tagResource5">Tags</label>
+                     <input type="text" id="tagResource5" name="tagResource" class="form-control" data-role="tagsinput">
+                  </div>
+               </div>
+               
             </form>
          </div>
       </div>

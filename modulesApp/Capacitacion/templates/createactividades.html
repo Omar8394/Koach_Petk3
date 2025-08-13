@@ -575,8 +575,13 @@
 	})
 	$("#nav-youtube-tab").click(() => {
 	   bankPage = 4
+	   
 	})
-
+	$("#nav-link-tab").click(() => {
+		bankPage = 5
+	
+	 })
+	
 	//
 	//RESOURCES BANK - HTML objects
 	//
@@ -628,6 +633,7 @@
 	   if (bankPage === 1 || bankPage === 2) {
 		  if (selectedResources.length > 0) {
 			 recursosArray.push(...selectedResources)
+			 
 			 $(`#summernote`).summernote('pasteHTML', renderResourcesHTML(selectedResources))
 			 document.querySelector("#addNewModalContente").innerHTML = ""
 			 $("#addNewModale").modal("hide")
@@ -639,6 +645,7 @@
 		  }
 	   }
 	   if (bankPage === 4) {
+		
 		  commonValidator = $("#formYoutube").validate({
 			 highlight: function (element) {
 				$(element).closest('.form-group').removeClass('has-success').addClass('has-error');
@@ -864,6 +871,7 @@
 	   if (type === "Recurso_vimeo") {
 		  recursoHTML = `<div style="padding:52.73% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/${path}" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>`
 	   }
+	  
 	   HTMLstring += recursoHTML
 	})
 	return HTMLstring
@@ -987,8 +995,9 @@
 			  ],
 			  buttons: {
 				 resource: HelloButton
-			   
+			  
 			  },
+			 
 			  callbacks: {
 				 onPaste: function (e) {
 					e.preventDefault()
@@ -1025,6 +1034,8 @@
 		});
 		return button.render();
 	 }
+	 
+	 
 	 const renderModalNewNotifi = (id) => {
 		idSeleted=id
 		tipo=null
@@ -1039,7 +1050,8 @@
 		})
 		   .then(async (res) => {
 			  document.getElementById("addNewModalContentis").innerHTML = await res.text()
-		   })
+		      
+			})
 		   .then(() => {
 			  $("#addNewModalis").modal("show")
 			  const formPrograma = document.getElementById("formProgramas")
@@ -1079,6 +1091,7 @@
 			 })
 		   })
 	 }
+	 
 	 const renderModalPublicar = (id,urs) => {
 		idSeleted=id
 		tipo=null
@@ -1131,6 +1144,7 @@
 			})
 			
 	}
+	
 	function cambiar_comb() {
 	   
 	   const varia= document.getElementById("categoryProgram").value;
@@ -1157,6 +1171,20 @@
       })
          .then(async (res) => {
             document.getElementById("sectionDetailed").innerHTML = await res.text()
+         })
+         
+ }
+ const renderListatre = ()=>{
+	
+	return fetch("{% url 'RenderListaspublicar'%}", {
+	    ...fetchObject,
+         body: JSON.stringify({
+            method: "Show",
+			pk:''
+         })
+      })
+         .then(async (res) => {
+            document.getElementById("sectionDetailedtre").innerHTML = await res.text()
          })
          
  }
@@ -1515,6 +1543,32 @@ const addoptions= async () =>{
 					
 					
 				
-				}				
+				}
+				const destroyNotificaciones = async (id) =>{
+				
+					
+					
+					url="{% url 'getModalNewnotifi' %}"
+					
+					const elimino = await alerta(3)
+					if(elimino){
+					   fetch("{% url 'getModalNewnotifi' %}", {
+						  ...fetchObject,
+						  body: JSON.stringify({
+							 method: "Delete",
+							 id
+							 
+						  })
+					   })
+					   .then(async (res) => {
+						  const text = JSON.parse(await res.text())
+						  if (text.message == "error")  makeMessage(4, "{% translate 'Notificacion' %}", "{% translate 'un error ha occurrido y no se pudo procesar su solicitud' %}", 'fa fa-exclamation-triangle')
+			  
+						  else  makeMessage(1, "{% translate 'Notificacion' %}", "{% translate 'Archivo eliminado satisfactoriamente' %}", 'fas fa-trash-alt')
+			              location.reload()
+					   })
+					  
+					}
+				 }								
 </script>
 {% endblock javascripts %}

@@ -1,5 +1,5 @@
 from django.db import models
-from ..App.models import ConfTablasConfiguracion, AppPublico
+#from modulesApp.App.models import ConfTablasConfiguracion, AppPublico
 from ..Organizational_network.models import nodos_gruposIntegrantes,nodos_grupos
 # Create your models here.
 class Estructuraprograma(models.Model):
@@ -10,7 +10,7 @@ class Estructuraprograma(models.Model):
     url = models.TextField(blank=True, null=True)
     peso_creditos = models.DecimalField(max_digits=7, decimal_places=2, blank=True, null=True)
     orden_presentacion = models.SmallIntegerField(null=True)
-    fk_categoria = models.ForeignKey(ConfTablasConfiguracion, on_delete=models.DO_NOTHING, default=None, null=True)
+    fk_categoria = models.ForeignKey('App.ConfTablasConfiguracion', on_delete=models.DO_NOTHING, default=None, null=True)
     fk_estructura_padre = models.ForeignKey('self',on_delete=models.DO_NOTHING, default=None, null=True)
     def __str__(self):
         return self.descripcion
@@ -42,9 +42,9 @@ class capacitacion_ComponentesActividades(models.Model):
     fk_componenteformacion=models.ForeignKey(componentesFormacion,on_delete=models.DO_NOTHING, default=None, null=True)
     titulo=models.TextField(null=True)
     descripcion=models.TextField()
-    fk_tipocomponente=models.ForeignKey(ConfTablasConfiguracion, on_delete=models.DO_NOTHING,related_name="tipo_componente")
+    fk_tipocomponente=models.ForeignKey('App.ConfTablasConfiguracion', on_delete=models.DO_NOTHING,related_name="tipo_componente")
     fecha_disponibilidad=models.DateField(blank=True, null=True)
-    fk_statuscomponente=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status")
+    fk_statuscomponente=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status")
     url=models.TextField(blank=True, null=True)
     orden_presentacion =models.SmallIntegerField(null=True)
     valor_elemento=models.TextField(blank=True, null=True)
@@ -61,19 +61,19 @@ class capacitacion_Actividad_leccion(models.Model):
       peso_creditos=models.DecimalField(max_digits=7, decimal_places=2, blank=True, null=True)
       valor_elemento=models.TextField(blank=True, null=True)
       fecha_disponibilidad=models.DateField(blank=True, null=True)
-      fk_statusleccion=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status_le")
+      fk_statusleccion=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status_le")
 class capacitacion_LeccionPaginas(models.Model):
       id_leccionPaginas=models.SmallAutoField(primary_key=True)
       fk_actividadLeccion=models.ForeignKey(capacitacion_Actividad_leccion, on_delete=models.DO_NOTHING, default=None, null=True)
       titulo=models.TextField(null=True)
       contenido=models.TextField(null=True)
       orden_presentacion=models.SmallIntegerField(null=True)
-      fk_statusPagina=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status_pa")
-      fk_tipoContenido=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="tipo_contenido")
+      fk_statusPagina=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status_pa")
+      fk_tipoContenido=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="tipo_contenido")
       id_recursos=models.TextField(null=True)
 class capacitacion_Recursos(models.Model):
       id_recurso=models.SmallAutoField(primary_key=True)
-      fk_tipoRecurso=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="tipo_recurso")
+      fk_tipoRecurso=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="tipo_recurso")
       path_rutas=models.TextField(null=True)
 class capacitacion_Tag(models.Model):
       id_tag = models.SmallAutoField(primary_key=True)
@@ -91,9 +91,9 @@ class capacitacion_Actividad_tareas	(models.Model):
       titulo=models.TextField(null=True)
       Descripcion_tarea=models.TextField(null=True)
       path_recurso=models.TextField(null=True)
-      fk_status=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status_homework")	
+      fk_status=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status_homework")	
       tiempo_entrega=models.IntegerField(blank=True, null=True)
-      fk_tipoTiempoEntrega=models.ForeignKey(ConfTablasConfiguracion, on_delete=models.DO_NOTHING, default=None, null=True,related_name="fk_time")
+      fk_tipoTiempoEntrega=models.ForeignKey('App.ConfTablasConfiguracion', on_delete=models.DO_NOTHING, default=None, null=True,related_name="fk_time")
       fk_componenteActividad=models.ForeignKey(capacitacion_ComponentesActividades, on_delete=models.DO_NOTHING, default=None, null=True)
 class capacitacion_Actividad_Sesiones(models.Model):
       id_capacitacionActividadSesiones= models.AutoField(primary_key=True)
@@ -101,20 +101,20 @@ class capacitacion_Actividad_Sesiones(models.Model):
       Descripción = models.TextField(null=True)
       MAYBECHOICE = ( ('0', 'Presencial'), ('1', 'Online'), ('2', 'Mixta'), )
       modalidad = models.CharField(max_length=1, choices=MAYBECHOICE)
-      fk_status=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status_sesiones")	
+      fk_status=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_status_sesiones")	
       fk_componenteActividad=models.ForeignKey(capacitacion_ComponentesActividades, on_delete=models.DO_NOTHING, default=None, null=True,related_name="fk_atvidad")
 class capacitacion_ActSesiones_programar(models.Model):
       id_capacitacionActSesiones_programar= models.AutoField(primary_key=True)
       id_capacitacionActividadSesiones=models.OneToOneField(capacitacion_Actividad_Sesiones, on_delete=models.DO_NOTHING, default=None, null=True)
-      director_ponente=models.ForeignKey(AppPublico, on_delete=models.DO_NOTHING, default=None, null=True)
+      director_ponente=models.ForeignKey('App.AppPublico', on_delete=models.DO_NOTHING, default=None, null=True)
       fk_grupoNodo=models.ForeignKey(nodos_grupos, on_delete=models.DO_NOTHING, default=None, null=True)
-      status_sesion=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="status_sesiones")
+      status_sesion=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="status_sesiones")
       fecha_inicio=models.DateField(blank=True, null=True)
       datos_sesion = models.TextField(null=True)
       fecha_finalizacion=models.DateField(blank=True, null=True)
       duracion=models.DecimalField(max_digits=7, decimal_places=2, blank=True, null=True)
       hora_inicio=models.DecimalField(max_digits=7, decimal_places=2, blank=True, null=True)
-      gmt_horainternacional=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_hora_sesiones")
+      gmt_horainternacional=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.DO_NOTHING,default=None, null=True,related_name="fk_hora_sesiones")
       recurrente=	models.BooleanField(null=True)
       datos_recurrencia=models.TextField(null=True)
       Excepciones=models.TextField(null=True)
@@ -129,7 +129,7 @@ class EscalasCalificacion(models.Model):
       descripcion= models.TextField(null=True) 
       puntos_maximo=models.DecimalField(max_digits=7, decimal_places=2, blank=True, null=True)
       fk_escalaEvaluaciones=models.ForeignKey(EscalasEvaluaciones,on_delete=models.CASCADE,default=None, null=True, related_name='escalaMenor')
-      fk_RangoCalificacion=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.CASCADE,default=None, null=True) 
+      fk_RangoCalificacion=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.CASCADE,default=None, null=True) 
       def __str__(self):
           return self.descripcion
 class capacitacion_ActividadEvaluaciones(models.Model):    
@@ -138,7 +138,7 @@ class capacitacion_ActividadEvaluaciones(models.Model):
       nro_repeticiones=models.SmallIntegerField(null=True)
       calificacion_aprobar=models.DecimalField(max_digits=7, decimal_places=2, blank=True, null=True)
       duracion=models.SmallIntegerField(null=True)
-      fk_tipoduracion=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.CASCADE,default=None, null=True) 
+      fk_tipoduracion=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.CASCADE,default=None, null=True) 
       fk_escalasEvaluaciones=models.ForeignKey(EscalasEvaluaciones,on_delete=models.CASCADE,default=None, null=True, related_name='escala_ev')
       point_in_use=models.DecimalField(max_digits=7, decimal_places=2, blank=True, null=True)
       titulo_evaluacion=models.TextField(null=True)
@@ -167,7 +167,7 @@ class capacitacion_EvaluacionesPreguntas(models.Model):
       texto_pregunta=models.TextField(null=True)
       path_imagen_pregunta=models.TextField(null=True)
       puntos_pregunta=models.DecimalField(max_digits=7, decimal_places=2, blank=True, null=True)
-      fk_tipoPregunta=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.CASCADE,default=None, null=True)
+      fk_tipoPregunta=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.CASCADE,default=None, null=True)
       orden=models.SmallIntegerField(null=True) 
 class capacitacion_EvaluacionesPreguntasOpciones(models.Model): 
       id_capacitacionEvaluacionesPreguntasOpciones=models.AutoField(primary_key=True)
@@ -184,7 +184,7 @@ class capacitacion_ActividadesTiempoReal(models.Model):
       fk_nodo_Grupo_integrantes=models.ForeignKey(nodos_gruposIntegrantes, on_delete=models.DO_NOTHING, default=None, null=True)		
 class capacitacion_NotificacionesMensajesXactividad(models.Model):
       id_notiMenxactividad=models.AutoField(primary_key=True)
-      fk_tipoActividad=models.ForeignKey(ConfTablasConfiguracion,on_delete=models.CASCADE,default=None, null=True) 
+      fk_tipoActividad=models.ForeignKey('App.ConfTablasConfiguracion',on_delete=models.CASCADE,default=None, null=True) 
       fk_actividad_componente=models.TextField(null=True)
       MAYBECHOICES = ( ('0', 'notificacion'), ('1', 'mensaje'), )      
       tipo= models.CharField(max_length=1, choices=MAYBECHOICES)
@@ -237,3 +237,11 @@ class capacitacion_tiempoxevaluaciones(models.Model):
       Hasta=models.DateField(blank=True,null=True)
       fk_evaluacion=models.ForeignKey(capacitacion_ActividadEvaluaciones, on_delete=models.DO_NOTHING, default=None, null=True)
       fk_nodos=models.ForeignKey(nodos_grupos, on_delete=models.DO_NOTHING, default=None, null=True)
+class comentariosxactividad(models.Model):
+    idnotific = models.SmallAutoField(primary_key=True)
+    fk_leccion = models.ForeignKey(capacitacion_ComponentesActividades, on_delete=models.DO_NOTHING, db_column='fk_leccion')
+    valor_contador = models.TextField() 
+    comentario= models.TextField(null=True)      
+    orden=models.SmallIntegerField(null=True) 
+    fecha_comentado=models.DateField(blank=True,null=True) 
+    fk_nodo_Grupo_integrantes=models.ForeignKey(nodos_gruposIntegrantes, on_delete=models.DO_NOTHING, default=None, null=True)

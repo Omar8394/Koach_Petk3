@@ -1,6 +1,8 @@
 from django.db import models
 from django.conf import settings
+from modulesApp.Capacitacion.models import capacitacion_ComponentesActividades
 
+from ..Organizational_network.models import nodos_gruposIntegrantes
 # Create your models here.
 
 class ConfTablasConfiguracion(models.Model):
@@ -73,8 +75,11 @@ class ConfSettings_Atributo(models.Model):
     fk_tipo_dato_setting = models.ForeignKey(ConfTablasConfiguracion, on_delete=models.DO_NOTHING, db_column='fk_Tipo_dato_setting')  # Field name made lowercase.
     permite_borrar = models.IntegerField(db_column='Permite_Borrar')  # Field name made lowercase.
 
-    
-    
+class notific_likes(models.Model):
+    idnotific = models.SmallAutoField(primary_key=True)
+    fk_leccion = models.ForeignKey(capacitacion_ComponentesActividades, on_delete=models.DO_NOTHING, db_column='fk_leccion', null=True)
+    valor_contador = models.TextField()
+    fk_nodo_Grupo_integrantes=models.ForeignKey(nodos_gruposIntegrantes, on_delete=models.DO_NOTHING, default=None, null=True)
 
 
 
